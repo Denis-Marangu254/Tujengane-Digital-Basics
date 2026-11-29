@@ -3,7 +3,7 @@
    It also adds a "Lock it in" closing step under every lesson. */
 (function () {
   'use strict';
-  var fsRoot = document.documentElement, fsOK = !!(fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen), fsAct = null;
+  var fsRoot = document.documentElement, fsOK = !!(fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen);
   var SRC = (document.currentScript && document.currentScript.src) || '';
   var course = /analyst/i.test(location.pathname) ? 'analyst' : /literacy/i.test(location.pathname) ? 'literacy' : /webdev/i.test(location.pathname) ? 'webdev' : /dbfundamentals/i.test(location.pathname) ? 'database' : /excelskills/i.test(location.pathname) ? 'excelskills' : /proficiency/i.test(location.pathname) ? 'proficiency' : null; /* null = any other page of the site */
   var COURSE_LABEL = { analyst: 'Analyst Pro', literacy: 'Computer Literacy', webdev: 'Web Development', database: 'Database Fundamentals', excelskills: 'Excel Skills Assessment', proficiency: 'Computer Proficiency' };
@@ -291,15 +291,13 @@
   /* ---- Focus mode: only the slide area (lesson, labs, Previous / Next) fills the screen ---- */
   function focusTarget() { var sc = document.getElementById('slide-container'); return sc ? (sc.closest('.max-w-5xl') || sc.closest('.main-content') || sc.parentNode) : null; }
   var focusOn = false;
-  function isFocus() { return focusOn; }
   function setFocus(on) {
-    var t = focusTarget(); if (!t) return; focusOn = on; t.classList.toggle('tjh-focusing', on); document.documentElement.classList.toggle('tjh-focus-page', on);
+    var t = focusTarget(); if (!t) return; focusOn = on; t.classList.toggle('tjh-focusing', on);
     try { if (on) { var r = (t.requestFullscreen || t.webkitRequestFullscreen); if (r) { var q = r.call(t); if (q && q.catch) q.catch(function () {}); } } else if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
     paintFocus(); setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 150);
   }
   function toggleFs() { setFocus(!focusOn); }
-  function paintFs() { if (focusOn && !isFs() && !focusPseudo) { focusOn = false; var t = focusTarget(); if (t) t.classList.remove('tjh-focusing'); document.documentElement.classList.remove('tjh-focus-page'); } paintFocus(); }
-  var focusPseudo = !fsOK;
+  function paintFs() { if (focusOn && !isFs()) { focusOn = false; var t = focusTarget(); if (t) t.classList.remove('tjh-focusing'); } paintFocus(); }
   var focusBtn = el('button', 'tjh-focusbtn'); focusBtn.type = 'button';
   function paintFocus() { focusBtn.innerHTML = ''; focusBtn.appendChild(icon(focusOn ? 'fas fa-compress' : 'fas fa-expand')); var l = focusOn ? 'Exit focus mode' : 'Focus on this slide: full screen, nothing else (press F; Esc to leave; arrow keys change slide)'; focusBtn.setAttribute('aria-label', l); focusBtn.title = l; }
   focusBtn.addEventListener('click', toggleFs); paintFocus();
@@ -319,11 +317,11 @@
   }
   function mountFocus() { if (!focusRaf) focusRaf = requestAnimationFrame(placeFocus); return !!document.getElementById('slide-container'); }
   window.addEventListener('resize', mountFocus); document.addEventListener('scroll', mountFocus, true);
+  setInterval(function () { if (document.visibilityState === 'visible') mountInline(); }, 1500);
   setInterval(function () { if (document.visibilityState === 'visible') mountFocus(); }, 1000);
   document.addEventListener('fullscreenchange', paintFs); document.addEventListener('webkitfullscreenchange', paintFs);
   document.addEventListener('keydown', function (e) { if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && focusTarget()) { var t = e.target, tg = t && t.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (t && t.isContentEditable)) return; toggleFs(); } });
 
-  var fsFloat = { hidden: true, style: {}, matches: function () { return false; } }; /* kept only so older layout code below stays valid */
   var dodgeT = 0;
   function sched() { clearTimeout(dodgeT); dodgeT = setTimeout(placeLauncher, 220); }
   /* Help lives bottom-left, docked at the foot of the lesson list on wide screens, and in the top bar on small ones. Never over content. */
@@ -331,6 +329,7 @@
     var wide = window.innerWidth >= 769, sb = wide && document.querySelector('.sidebar'), nl = document.querySelector('nav .nav-links'), par = nl && nl.parentNode;
     var side = !!(sb && sb.getBoundingClientRect().width > 0), host = side ? sb : par, want = side ? 'side' : 'nav';
     if (!host) return false;
+    if (side) { var ft = document.querySelector('footer'), fr = ft && ft.getBoundingClientRect(), sr = sb.getBoundingClientRect(), off = fr && fr.height > 0 && sr.bottom > fr.top ? Math.ceil(sr.bottom - fr.top) + 10 : 10; launcher.style.setProperty('--tjh-dock-off', off + 'px'); }
     if (launcher.getAttribute('data-inl') === want && launcher.parentNode === host) return true;
     if (side) { host.classList.add('tjh-hasdock'); host.append(launcher); } else host.insertBefore(launcher, host.firstChild);
     launcher.classList.remove('tjh-inline', 'tjh-side'); launcher.classList.add(side ? 'tjh-side' : 'tjh-inline'); launcher.setAttribute('data-inl', want);
@@ -340,11 +339,11 @@
   function placeLauncher() {
     mountFocus(); if (mountInline()) return;
     if (!document.body.contains(launcher) || !panel.hidden) return;
-    if (launcher.matches(':hover') || document.activeElement === launcher || fsFloat.matches(':hover')) return;
+    if (launcher.matches(':hover') || document.activeElement === launcher) return;
     var W = window.innerWidth, H = window.innerHeight, lw = launcher.offsetWidth || 48, lh0 = launcher.offsetHeight || 48, lh = lh0, pad = 10, gap = 8;
     var els = document.querySelectorAll('button, a[href], input, select, textarea, summary, [role="button"], [onclick]'), rects = [], i, e, r, cs;
     for (i = 0; i < els.length; i++) {
-      e = els[i]; if (e === launcher || e === fsFloat || panel.contains(e)) continue;
+      e = els[i]; if (e === launcher || panel.contains(e)) continue;
       r = e.getBoundingClientRect(); if (r.width < 6 || r.height < 6 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) continue;
       cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none' || cs.pointerEvents === 'none') continue;
       rects.push(r);

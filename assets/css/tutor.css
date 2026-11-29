@@ -121,10 +121,6 @@ body.tjh-resizing, body.tjh-resizing * { user-select: none !important; cursor: c
 .tjh-gbtn { min-height: 2.75rem; margin: .3rem; padding: .55rem 1.1rem; border: 0; border-radius: .6rem; background: #256d4f; color: #fff; font-weight: 700; cursor: pointer; }
 .tjh-gbtn.tjh-gghost { background: #fff; color: #256d4f; border: 1px solid #49a078; }
 /* always-visible full screen toggle, sits just above the Help button */
-.tjh-fsfloat { position: fixed; right: 18px; top: 50%; z-index: 10001; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #c4d3ca; background: #fff; color: #256d4f; box-shadow: 0 2px 8px rgba(0,0,0,.18); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: left .25s ease, top .25s ease; }
-.tjh-fsfloat:hover { background: #256d4f; color: #fff; }
-.tjh-fsfloat:focus-visible { outline: 3px solid #f5c518; outline-offset: 2px; }
-.tjh-fsfloat[hidden] { display: none; }
 /* smooth scrolling: live blur behind many scrolling/fixed elements is costly on phones; their backgrounds are already near-solid */
 .module-toggle, .sidebar-item, .sidebar, .navigation, #floatingHomeBtn, #chatWidget, .nav-btn { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 .sidebar, .module-slides { overscroll-behavior: contain; }
@@ -149,7 +145,7 @@ html { -webkit-tap-highlight-color: transparent; }
 /* Help docked at the bottom-left of the lesson list */
 .tjh-hasdock { display: flex !important; flex-direction: column; }
 .tjh-hasdock > * { flex-shrink: 0; }
-.tjh-launcher.tjh-side { position: sticky; bottom: 0; margin: auto 0 0; align-self: stretch; justify-content: center; min-height: 42px; padding: 0 14px; font-size: .9rem; box-shadow: 0 -10px 14px -4px rgba(62,136,101,.95), 0 3px 10px rgba(0,0,0,.25); background: linear-gradient(135deg, #256d4f, #1b5a40); border: 1px solid rgba(255,255,255,.35); }
+.tjh-launcher.tjh-side { position: sticky; bottom: var(--tjh-dock-off, 0px); margin: auto 0 0; align-self: stretch; justify-content: center; min-height: 42px; padding: 0 14px; font-size: .9rem; box-shadow: 0 -10px 14px -4px rgba(62,136,101,.95), 0 3px 10px rgba(0,0,0,.25); background: linear-gradient(135deg, #256d4f, #1b5a40); border: 1px solid rgba(255,255,255,.35); }
 .tjh-launcher.tjh-side:hover { background: #facc15; color: #1f2937; }
 /* Focus mode: the slide uses the whole screen and scrolls inside; Previous / Next sit in a clean bar underneath */
 html body .tjh-focusing { position: fixed; inset: 0; z-index: 9990; width: 100%; max-width: none !important; height: 100vh; height: 100dvh; margin: 0 !important; padding: 10px; box-sizing: border-box; background: #eef5f1; display: flex !important; flex-direction: column; gap: 8px; overflow: hidden; }
@@ -163,8 +159,9 @@ html body .tjh-focusing .navigation .nav-btn { width: auto !important; min-width
 /* Decongested header: smaller, evenly spaced links; the moving slogan only where there is room for it */
 nav .nav-links { gap: .35rem !important; }
 nav .nav-links a.nav-link { padding: .32rem .8rem !important; font-size: .8rem !important; line-height: 1.2; white-space: nowrap; }
-@media (max-width: 1499px) { nav .slogan-container { display: none !important; } }
+nav .slogan-container { min-width: 0; }
 @media (max-width: 1100px) { nav .font-bold.text-xl { font-size: 1.02rem !important; } nav img.h-10 { height: 2.1rem !important; width: 2.1rem !important; } }
 nav .container { gap: .75rem; }
 nav .font-bold.text-xl { white-space: nowrap; }
 @media (max-width: 900px) { nav .font-bold.text-xl { font-size: .9rem !important; } nav .nav-links a.nav-link { padding: .3rem .6rem !important; font-size: .74rem !important; } }
+@media (max-width: 1099px) { nav .slogan-container { display: none !important; } }

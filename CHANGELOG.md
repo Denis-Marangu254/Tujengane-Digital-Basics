@@ -1,5 +1,9 @@
+## Help clear of the footer, slogan back
+- Help now measures the footer and always sits above it (it was covering the footer logo on 768px-tall screens).
+- Moving slogan is back on every screen 1100px wide and up.
+
 ## Decongested header
-- Smaller, evenly spaced nav links; title never wraps; the moving slogan shows only on screens 1500px or wider, where it has room.
+- Smaller, evenly spaced nav links; title never wraps; the moving slogan shows from 1100px wide up.
 
 ## Focus layout, Help bottom-left, marquee
 - Focus mode: the slide uses the whole screen and scrolls inside it; Previous / Next sit in a clean bar underneath, on every screen size.
