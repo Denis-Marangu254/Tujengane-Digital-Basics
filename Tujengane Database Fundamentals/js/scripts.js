@@ -723,8 +723,6 @@ function handleTouchEnd(e) {
     // Check if it's a horizontal swipe (not vertical scroll)
     // Require more horizontal movement than vertical to avoid interfering with scrolling
     if (Math.abs(deltaX) > Math.abs(deltaY) * 1.5 && Math.abs(deltaX) > minSwipeDistance) {
-        // Prevent default behavior for horizontal swipes
-        e.preventDefault();
         
         if (deltaX > 0) {
             // Swipe right - go to previous slide
@@ -754,10 +752,6 @@ function handleTouchMove(e) {
     const deltaX = touchMoveX - touchStartX;
     const deltaY = touchMoveY - touchStartY;
     
-    // If it's clearly a horizontal swipe, prevent vertical scrolling
-    if (Math.abs(deltaX) > Math.abs(deltaY) * 1.5 && Math.abs(deltaX) > 10) {
-        e.preventDefault();
-    }
 }
 
 // Initialize swipe navigation
@@ -767,14 +761,14 @@ function initializeSwipeNavigation() {
     
     if (slideContainer) {
         slideContainer.addEventListener('touchstart', handleTouchStart, { passive: true });
-        slideContainer.addEventListener('touchmove', handleTouchMove, { passive: false });
-        slideContainer.addEventListener('touchend', handleTouchEnd, { passive: false });
+        slideContainer.addEventListener('touchmove', handleTouchMove, { passive: true });
+        slideContainer.addEventListener('touchend', handleTouchEnd, { passive: true });
     }
     
     if (mainContent) {
         mainContent.addEventListener('touchstart', handleTouchStart, { passive: true });
-        mainContent.addEventListener('touchmove', handleTouchMove, { passive: false });
-        mainContent.addEventListener('touchend', handleTouchEnd, { passive: false });
+        mainContent.addEventListener('touchmove', handleTouchMove, { passive: true });
+        mainContent.addEventListener('touchend', handleTouchEnd, { passive: true });
     }
 }
 

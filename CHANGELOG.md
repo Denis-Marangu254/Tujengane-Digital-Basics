@@ -1,3 +1,10 @@
+## Scrolling made smooth
+- Root cause: lesson pages registered non-passive touchmove/touchend listeners, which make every touch scroll wait for JavaScript. They are now passive (swipe to change slide still works; vertical-only touch via CSS).
+- No live blur anywhere, marquee on its own layer, fewer background timers.
+
+## One password for all courses
+- Set COURSE_PASSWORD_ALL on Vercel to open every course with one password. Per-course passwords keep working.
+
 ## Help in the top bar, Focus mode, AI self-heal
 - Help is now a button in the top navigation bar (beside the menu on phones). It no longer floats over the lesson.
 - The floating full-screen button is replaced by a Focus button inside the slide, bottom-right corner. Focus expands only the slide area (lesson, labs, Previous/Next); press F or Exit focus to return.

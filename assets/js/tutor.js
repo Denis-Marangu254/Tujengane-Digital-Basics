@@ -301,7 +301,7 @@
   function paintFs() { if (focusOn && !isFs() && !focusPseudo) { focusOn = false; var t = focusTarget(); if (t) t.classList.remove('tjh-focusing'); document.documentElement.classList.remove('tjh-focus-page'); } paintFocus(); }
   var focusPseudo = !fsOK;
   var focusBtn = el('button', 'tjh-focusbtn'); focusBtn.type = 'button';
-  function paintFocus() { focusBtn.innerHTML = ''; focusBtn.appendChild(icon(focusOn ? 'fas fa-compress' : 'fas fa-expand')); var l = focusOn ? 'Exit focus mode' : 'Focus on this slide (press F)'; focusBtn.setAttribute('aria-label', l); focusBtn.title = l; }
+  function paintFocus() { focusBtn.innerHTML = ''; focusBtn.appendChild(icon(focusOn ? 'fas fa-compress' : 'fas fa-expand')); var l = focusOn ? 'Exit focus mode' : 'Focus on this slide: full screen, nothing else (press F; Esc to leave; arrow keys change slide)'; focusBtn.setAttribute('aria-label', l); focusBtn.title = l; }
   focusBtn.addEventListener('click', toggleFs); paintFocus();
   /* sits inside the slide, bottom-right corner of the part of the slide you can see, whatever the layout */
   var focusRaf = 0;
@@ -310,13 +310,16 @@
     if (focusBtn.parentNode !== (focusTarget() || document.body)) (focusTarget() || document.body).appendChild(focusBtn);
     var r = sc.getBoundingClientRect(), ft = document.querySelector('footer'), fr = ft && !focusOn ? ft.getBoundingClientRect() : null, H = window.innerHeight, W = window.innerWidth;
     var bottom = Math.min(r.bottom, fr && fr.top > 0 ? fr.top : H, H), right = Math.min(r.right, W), top = Math.max(r.top, 0);
-    var show = r.width > 120 && bottom - top > 120 && right > 80;
+    var nv = document.querySelector('.navigation'), nr = nv && nv.getBoundingClientRect();
+    var live = !!(nv && !nv.classList.contains('hidden') && nr.height > 0 && sc.firstElementChild && (sc.textContent || '').trim().length > 20);
+    var show = live && r.width > 120 && bottom - top > 120 && right > 80;
+    if (!show && focusOn) setFocus(false);
     focusBtn.style.display = show ? '' : 'none'; if (!show) return;
     focusBtn.style.left = (right - 54) + 'px'; focusBtn.style.top = (bottom - 54) + 'px';
   }
   function mountFocus() { if (!focusRaf) focusRaf = requestAnimationFrame(placeFocus); return !!document.getElementById('slide-container'); }
   window.addEventListener('resize', mountFocus); document.addEventListener('scroll', mountFocus, true);
-  setInterval(function () { if (document.visibilityState === 'visible') mountFocus(); }, 500);
+  setInterval(function () { if (document.visibilityState === 'visible') mountFocus(); }, 1000);
   document.addEventListener('fullscreenchange', paintFs); document.addEventListener('webkitfullscreenchange', paintFs);
   document.addEventListener('keydown', function (e) { if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && focusTarget()) { var t = e.target, tg = t && t.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (t && t.isContentEditable)) return; toggleFs(); } });
 

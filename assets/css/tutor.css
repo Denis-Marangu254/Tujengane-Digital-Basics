@@ -151,3 +151,11 @@ html.tjh-focus-page .tjh-focusing:not(:fullscreen) { position: fixed; inset: 0; 
 .tjh-focusing #slide-container { overflow-y: auto !important; }
 html body .tjh-focusing #slide-container { flex: 1 1 0 !important; height: 0 !important; min-height: 0 !important; overflow-y: auto !important; }
 html body .tjh-focusing .navigation { flex: 0 0 auto !important; }
+
+/* Smooth scrolling: no live blur, vertical touch scrolling handled by the compositor, marquee on its own layer */
+*, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+#slide-container, .main-content, .slide-container-wrapper { touch-action: pan-y; }
+.slogan-marquee-track { will-change: transform; }
+.slogan-container { contain: layout paint; }
+#slide-container, .sidebar, .module-slides { -webkit-overflow-scrolling: touch; }
+@media (prefers-reduced-motion: reduce) { .slogan-marquee-track { animation: none !important; } }

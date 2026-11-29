@@ -72,3 +72,19 @@ test('sign-in tools and screens know all six courses', () => {
   assert.ok(/webdev.*database.*excelskills.*proficiency/.test(fs.readFileSync(path.join(root, 'tools/make-temp-code.js'), 'utf8').replace(/\n/g, ' ')));
   assert.ok(/COURSE_PASSWORD_WEBDEV/.test(fs.readFileSync(path.join(root, '.env.example'), 'utf8')));
 });
+
+test('COURSE_PASSWORD_ALL opens every course', async () => {
+  process.env.COURSE_PASSWORD_ALL = 'one-for-all';
+  for (const n of ['webdev', 'database', 'excelskills', 'proficiency', 'analyst', 'literacy']) {
+    const h = require('../api/' + n + '.js');
+    const srv = http.createServer((req, res) => h(req, res));
+    await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+    const base = 'http://127.0.0.1:' + srv.address().port;
+    const ok = await fetch(base, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: 'one-for-all' }) });
+    const bad = await fetch(base, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: 'wrong-one' }) });
+    srv.close();
+    assert.equal(ok.status, 200, n);
+    assert.equal(bad.status, 401, n);
+  }
+  delete process.env.COURSE_PASSWORD_ALL;
+});

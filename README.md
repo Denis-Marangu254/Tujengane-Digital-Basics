@@ -32,6 +32,7 @@ Set these in Vercel -> Project -> Settings -> Environment Variables (see `.env.e
 | Variable | Purpose |
 |---|---|
 | `COURSE_COOKIE_SECRET` | 32+ random chars (`openssl rand -hex 32`); signs session cookies |
+| `COURSE_PASSWORD_ALL` | Optional: one password that opens every course |
 | `COURSE_PASSWORD_ANALYST` | Analyst Pro password |
 | `COURSE_PASSWORD_LITERACY` | Computer Literacy password |
 

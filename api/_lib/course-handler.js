@@ -234,7 +234,8 @@ function createCourseHandler({ course, passwordEnv, modules }) {
 
     const secret = process.env.COURSE_COOKIE_SECRET;
     const password = process.env[passwordEnv];
-    if (!secret || secret.length < 32 || !password) {
+    const master = process.env.COURSE_PASSWORD_ALL; // one password that opens every course (optional)
+    if (!secret || secret.length < 32 || (!password && !master)) {
       return sendJson(res, 503, { error: 'not_configured' });
     }
 
@@ -300,7 +301,7 @@ function createCourseHandler({ course, passwordEnv, modules }) {
         return sendJson(res, out.status, out.body);
       }
 
-      const ownerOk = !!submitted && safeEqual(submitted, password);
+      const ownerOk = !!submitted && ((!!password && safeEqual(submitted, password)) || (!!master && safeEqual(submitted, master)));
 
       if (action === 'tutor_test') {
         if (!ownerOk) {

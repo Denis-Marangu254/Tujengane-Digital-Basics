@@ -18,7 +18,7 @@
     var canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
     canvas.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:100000';
     var dpr = Math.min(2, window.devicePixelRatio || 1), W = window.innerWidth, H = window.innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr; document.body.appendChild(canvas);
+    canvas.width = W * dpr; canvas.height = H * dpr; (document.fullscreenElement || document.webkitFullscreenElement || document.body).appendChild(canvas);
     var ctx = canvas.getContext('2d'); if (!ctx) { document.body.removeChild(canvas); return; }
     ctx.scale(dpr, dpr);
     var st = { canvas: canvas, raf: 0, t: 0 }; running = st;
