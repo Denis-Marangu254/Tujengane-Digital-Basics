@@ -17,6 +17,7 @@ const ask = (q) => new Promise((r) => rl.question(q, (a) => r(a.trim())));
   console.log('');
   const lit = (await ask('  Computer Literacy password [Enter = local-literacy]: ')) || 'local-literacy';
   const ana = (await ask('  Analyst Pro password       [Enter = local-analyst]:  ')) || 'local-analyst';
+  console.log('  (The 4 newer courses use local-webdev, local-database, local-excelskills, local-proficiency on this computer. Change them in .env.local if you like.)');
   console.log('');
   console.log('  Secret key: if you want temporary codes made here to ALSO work on your live website,');
   console.log('  paste the live COURSE_COOKIE_SECRET (32+ characters). Otherwise press Enter.');
@@ -29,6 +30,10 @@ const ask = (q) => new Promise((r) => rl.question(q, (a) => r(a.trim())));
     'COURSE_COOKIE_SECRET=' + secret,
     'COURSE_PASSWORD_LITERACY=' + lit,
     'COURSE_PASSWORD_ANALYST=' + ana,
+    'COURSE_PASSWORD_WEBDEV=local-webdev',
+    'COURSE_PASSWORD_DATABASE=local-database',
+    'COURSE_PASSWORD_EXCELSKILLS=local-excelskills',
+    'COURSE_PASSWORD_PROFICIENCY=local-proficiency',
     '# Optional: set COURSE_TEMP_EPOCH=2 (any new text) to cancel every temporary code already given out.',
     '# Keep it the same here and on the live site if you want codes to work in both places.',
     '# COURSE_TEMP_EPOCH=',

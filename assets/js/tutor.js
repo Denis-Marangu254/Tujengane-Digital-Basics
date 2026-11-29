@@ -5,7 +5,8 @@
   'use strict';
   var fsRoot = document.documentElement, fsOK = !!(fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen), fsAct = null;
   var SRC = (document.currentScript && document.currentScript.src) || '';
-  var course = /analyst/i.test(location.pathname) ? 'analyst' : /literacy/i.test(location.pathname) ? 'literacy' : null; /* null = any other page of the site */
+  var course = /analyst/i.test(location.pathname) ? 'analyst' : /literacy/i.test(location.pathname) ? 'literacy' : /webdev/i.test(location.pathname) ? 'webdev' : /dbfundamentals/i.test(location.pathname) ? 'database' : /excelskills/i.test(location.pathname) ? 'excelskills' : /proficiency/i.test(location.pathname) ? 'proficiency' : null; /* null = any other page of the site */
+  var COURSE_LABEL = { analyst: 'Analyst Pro', literacy: 'Computer Literacy', webdev: 'Web Development', database: 'Database Fundamentals', excelskills: 'Excel Skills Assessment', proficiency: 'Computer Proficiency' };
   var STORE = 'tjl:' + (course || 'site');
   function pageText() { var m = document.querySelector('main') || document.body; var t = ((document.title || '') + '. ' + (m.innerText || '')).replace(/\s+/g, ' ').trim(); return t.slice(0, 1400); }
   var prevQ = '', prevA = '', busy = false;
@@ -55,7 +56,7 @@
     var body = { action: 'ask', question: q, module: w.module, slide: w.slide }; if (curMode) body.mode = curMode;
     body.page = pageText();
     if (prevQ && prevA) { body.prevQ = prevQ; body.prevA = prevA; }
-    var tries = course ? [course] : ['literacy', 'analyst'];
+    var tries = course ? [course] : ['literacy', 'analyst', 'webdev', 'database', 'excelskills', 'proficiency'];
     function tryOne(i) {
       return fetch('/api/' + tries[i], { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { s: r.status, d: d }; }); })
@@ -155,13 +156,13 @@
     more.appendChild(actBtn('Open the navigation menu', 'fas fa-bars', function () { panel.hidden = true; launcher.setAttribute('aria-expanded', 'false'); paintDock(); var d = document.getElementById('mobile-nav-dropdown'); if (d) d.classList.add('active'); }));
   }
   more.appendChild(el('h3', '', 'Contact your trainer'));
-  more.appendChild(linkBtn('WhatsApp (fastest)', 'fab fa-whatsapp', 'https://wa.me/254791360805?text=' + encodeURIComponent(course === 'analyst' ? 'Hi DericBI, I need help with Analyst Pro' : course === 'literacy' ? 'Hi DericBI, I need help with Computer Literacy' : 'Hi DericBI, I need help with Tujengane'), true));
-  more.appendChild(linkBtn('Email us', 'fas fa-envelope', 'mailto:dericmarangu@gmail.com?subject=' + encodeURIComponent(course === 'analyst' ? 'Analyst Pro help' : course === 'literacy' ? 'Computer Literacy help' : 'Tujengane help'), false));
+  more.appendChild(linkBtn('WhatsApp (fastest)', 'fab fa-whatsapp', 'https://wa.me/254791360805?text=' + encodeURIComponent('Hi DericBI, I need help with ' + (COURSE_LABEL[course] || 'Tujengane')), true));
+  more.appendChild(linkBtn('Email us', 'fas fa-envelope', 'mailto:dericmarangu@gmail.com?subject=' + encodeURIComponent((COURSE_LABEL[course] || 'Tujengane') + ' help'), false));
   if (typeof openModal === 'function' && document.getElementById('projectModal')) more.appendChild(actBtn('Enroll or request training', 'fas fa-rocket', function () { panel.hidden = true; launcher.setAttribute('aria-expanded', 'false'); paintDock(); try { openModal('projectModal'); } catch (e) {} }));
   more.appendChild(el('p', 'tjh-note', 'Usually we reply within 1 hour.'));
 
   /* ---- Try it tab: a small Python / SQL practice box that sits next to the lesson ---- */
-  var tryKind = 'py', tryApi = {}, tryBox = {}, tryReady = false;
+  var tryKind = course === 'database' ? 'sql' : 'py', tryApi = {}, tryBox = {}, tryReady = false;
   function ensureLabs(cb) {
     if (window.TJLabs) return cb(true);
     var base = SRC ? SRC.replace(/js\/tutor\.js.*$/, '') : '/assets/';
@@ -181,7 +182,7 @@
   var kindBtn = {}, tryPane = pane.try;
   if (tryPane) {
     var kr = el('div', 'tjh-kind'); tryPane.appendChild(kr);
-    var kinds = [['py', 'Python']]; if (course !== 'literacy') kinds.push(['sql', 'SQL']);
+    var kinds = [['py', 'Python']]; if (course !== 'literacy' && course !== 'proficiency') kinds.push(['sql', 'SQL']); if (course === 'database') kinds.reverse();
     kinds.forEach(function (k) { var b = el('button', '', k[1]); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { setKind(k[0]); }); kr.appendChild(b); kindBtn[k[0]] = b; });
     var tryActs = el('div', 'tjh-tryacts'); tryPane.appendChild(tryActs);
     var scroller = el('div', 'tjh-tryscroll'); tryPane.appendChild(scroller);

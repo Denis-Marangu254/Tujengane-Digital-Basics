@@ -684,11 +684,12 @@
     { q: 'In F5 divide the Total of Maize (D2) by Qty of Salt (B7) but show "n/a" instead of an error.', cell: 'F5', expect: { F5: 'n/a' }, need: { D2: 1 }, tip: '=IFERROR(D2/B7,"n/a"). Dividing by zero gives #DIV/0!, IFERROR catches it.' }
   ];
   LABS.excel = function (el) {
+    var XLT = sliceTasks(XL_TASKS, el);
     head('Practise Excel formulas', 'Excel', 'A small shop sheet. Pick a task, click a cell, type a formula starting with = and press Enter. Plain-English help appears if it errors.').forEach(function (n) { if (n) el.appendChild(n); });
     var raw = {}, sel = 'D2', task = 0, grid = h('div', { class: 'tj-tablewrap tj-xlwrap' }), msg = h('div', { class: 'tj-friendly', role: 'status', 'aria-live': 'polite' }),
       bar = h('input', { type: 'text', class: 'tj-xlbar', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', 'aria-label': 'Formula bar' }),
       nameBox = h('span', { class: 'tj-xlname', text: sel }), q = h('p', { class: 'tj-xltask' }), res = h('div', { class: 'tj-out', hidden: true }),
-      pick = h('select', { 'aria-label': 'Choose a task' }, XL_TASKS.map(function (t, i) { return h('option', { value: String(i), text: 'Task ' + (i + 1) }); }));
+      pick = h('select', { 'aria-label': 'Choose a task' }, XLT.map(function (t, i) { return h('option', { value: String(i), text: 'Task ' + (i + 1) }); }));
     Object.keys(XL_DATA).forEach(function (k) { raw[k] = XL_DATA[k]; });
     var cells = {};
     function sheet() { return new XL.Sheet(raw); }
@@ -721,20 +722,20 @@
     }
     bar.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); commit(); } });
     bar.addEventListener('blur', commit);
-    function setTask(i) { task = i; var t = XL_TASKS[i]; q.textContent = t.q; res.hidden = true; choose(t.cell); }
+    function setTask(i) { task = i; var t = XLT[i]; q.textContent = t.q; res.hidden = true; choose(t.cell); }
     pick.addEventListener('change', function () { setTask(+pick.value); });
     var fill = h('button', { type: 'button', class: 'tj-btn tj-ghost' }, ['Fill down']), check = h('button', { type: 'button', class: 'tj-btn' }, ['Check answer']), tip = h('button', { type: 'button', class: 'tj-btn tj-ghost' }, ['Hint']), rst = h('button', { type: 'button', class: 'tj-btn tj-ghost' }, ['Reset']);
     fill.addEventListener('click', function () {
-      var t = XL_TASKS[task], r0 = +sel.slice(1), col = sel.charAt(0), f = raw[sel];
+      var t = XLT[task], r0 = +sel.slice(1), col = sel.charAt(0), f = raw[sel];
       if (!f || String(f).charAt(0) !== '=') { msg.textContent = 'Fill down copies a formula. Type a formula in the selected cell first.'; msg.hidden = false; return; }
       var last = (t.fill && t.fill.charAt(0) === col) ? +t.fill.slice(1) : 7;
       for (var r = r0 + 1; r <= last; r++) raw[col + r] = XL.shift(String(f), r - r0, 0);
       msg.hidden = true; paint();
     });
-    tip.addEventListener('click', function () { res.hidden = false; res.className = 'tj-out'; res.textContent = 'Hint: ' + XL_TASKS[task].tip; });
+    tip.addEventListener('click', function () { res.hidden = false; res.className = 'tj-out'; res.textContent = 'Hint: ' + XLT[task].tip; });
     rst.addEventListener('click', function () { raw = {}; Object.keys(XL_DATA).forEach(function (k) { raw[k] = XL_DATA[k]; }); msg.hidden = true; res.hidden = true; setTask(task); });
     check.addEventListener('click', function () {
-      var t = XL_TASKS[task], s = sheet(), bad = [];
+      var t = XLT[task], s = sheet(), bad = [];
       Object.keys(t.need || {}).forEach(function (k) { if (raw[k] === undefined) bad.push('Fill ' + k + ' first.'); });
       Object.keys(t.expect).forEach(function (k) {
         var v; try { v = s.cell(k); } catch (e) { v = null; }
@@ -769,13 +770,14 @@
     { q: 'Count how many sales rows each Product has, only for Nairobi.', rows: 'Product', cols: '', val: 'Qty', agg: 'Count', filter: 'Nairobi' }
   ];
   LABS.pivot = function (el) {
+    var PVT = sliceTasks(PV_TASKS, el);
     head('Build a pivot table', 'Pivot', 'This is the same idea as an Excel PivotTable: choose what goes down the side, across the top, what to measure and how. 18 sales rows are summarised.').forEach(function (n) { if (n) el.appendChild(n); });
     function sel(label, opts, val) { var s = h('select', { 'aria-label': label }, opts.map(function (o) { return h('option', { value: o[0], text: o[1] }); })); s.value = val; return s; }
     var dims = [['Region', 'Region'], ['Product', 'Product'], ['Month', 'Month']];
     var rS = sel('Rows', dims, 'Region'), cS = sel('Columns', [['', '(none)']].concat(dims), ''), vS = sel('Values', [['Revenue', 'Revenue'], ['Qty', 'Qty']], 'Revenue'),
       aS = sel('Summarise by', [['Sum', 'Sum'], ['Average', 'Average'], ['Count', 'Count'], ['Max', 'Max']], 'Sum'), fS = sel('Filter Region', [['', 'All regions'], ['Nairobi', 'Nairobi'], ['Mombasa', 'Mombasa'], ['Kisumu', 'Kisumu']], '');
     var out = h('div', { class: 'tj-tablewrap' }), qp = h('p', { class: 'tj-xltask' }), res = h('div', { class: 'tj-out', hidden: true }), task = 0;
-    var pick = h('select', { 'aria-label': 'Choose a task' }, PV_TASKS.map(function (t, i) { return h('option', { value: String(i), text: 'Task ' + (i + 1) }); }));
+    var pick = h('select', { 'aria-label': 'Choose a task' }, PVT.map(function (t, i) { return h('option', { value: String(i), text: 'Task ' + (i + 1) }); }));
     function agg(list, a, v) {
       if (!list.length) return '';
       if (a === 'Count') return list.length;
@@ -799,12 +801,12 @@
       var tot = h('tr', { class: 'tj-total' }, [h('th', { text: 'Grand total' })].concat(cf ? cv.map(function (c) { return h('td', { text: String(agg(data.filter(function (x) { return x[cf] === c; }), aS.value, vS.value)) }); }).concat([h('td', { class: 'tj-b', text: String(agg(data, aS.value, vS.value)) })]) : [h('td', { class: 'tj-b', text: String(agg(data, aS.value, vS.value)) })]));
       out.appendChild(h('table', { class: 'tj-table' }, [h('tr', null, head1)].concat(body).concat([tot])));
     }
-    function setTask(i) { task = i; qp.textContent = PV_TASKS[i].q; res.hidden = true; }
+    function setTask(i) { task = i; qp.textContent = PVT[i].q; res.hidden = true; }
     [rS, cS, vS, aS, fS].forEach(function (s) { s.addEventListener('change', paint); });
     pick.addEventListener('change', function () { setTask(+pick.value); });
     var check = h('button', { type: 'button', class: 'tj-btn' }, ['Check answer']);
     check.addEventListener('click', function () {
-      var t = PV_TASKS[task], miss = [];
+      var t = PVT[task], miss = [];
       if (rS.value !== t.rows) miss.push('Rows should be ' + t.rows);
       if (cS.value !== t.cols) miss.push('Columns should be ' + (t.cols || '(none)'));
       if (aS.value !== t.agg) miss.push('Summarise by ' + t.agg);
@@ -822,16 +824,22 @@
 
   /* ================= GUIDED LABS: terminal (Linux/Git), API response, web scraping ================= */
   function taskLab(el, title, tag, hint, tasks, mk) {
+    tasks = (typeof sliceTasks === 'function') ? sliceTasks(tasks, el) : tasks;
     head(title, tag, hint).forEach(function (n) { if (n) el.appendChild(n); });
     var i = 0, q = h('p', { class: 'tj-xltask' }), prog = h('div', { class: 'tj-hint' }), res = h('div', { class: 'tj-out', hidden: true }), box = h('div'), api = {};
     var hintBtn = h('button', { type: 'button', class: 'tj-btn tj-ghost' }, ['Hint']), chk = h('button', { type: 'button', class: 'tj-btn' }, ['Check answer']), nxt = h('button', { type: 'button', class: 'tj-btn tj-ghost', hidden: true }, ['Next task']), rst = h('button', { type: 'button', class: 'tj-btn tj-ghost' }, ['Reset']);
     function set(n) { i = n; q.textContent = tasks[n].q; prog.textContent = 'Task ' + (n + 1) + ' of ' + tasks.length; res.hidden = true; nxt.hidden = true; if (api.onTask) api.onTask(tasks[n], n); }
     hintBtn.addEventListener('click', function () { res.hidden = false; res.className = 'tj-out'; res.textContent = 'Hint: ' + tasks[i].tip; });
     chk.addEventListener('click', function () {
-      var m = tasks[i].test(api.state()); res.hidden = false;
+      var m = tasks[i].test ? tasks[i].test(api.state()) : null;
+      if (api.async) { api.state().check().then(function (r) { done(r); }); return; }
+      done(m);
+    });
+    function done(m) {
+      res.hidden = false;
       if (m === true) { res.className = 'tj-out tj-good'; res.textContent = tasks[i].ok || 'Correct.'; if (i < tasks.length - 1) nxt.hidden = false; else res.textContent += ' That was the last task. Well done.'; }
       else { res.className = 'tj-out tj-bad'; res.textContent = m + ' Press Hint if you are stuck.'; }
-    });
+    }
     nxt.addEventListener('click', function () { set(i + 1); });
     rst.addEventListener('click', function () { api.reset && api.reset(); set(i); });
     el.appendChild(prog); el.appendChild(q); mk(box, api); el.appendChild(box); el.appendChild(h('div', { class: 'tj-row' }, [chk, hintBtn, nxt, rst])); el.appendChild(res); set(0);
@@ -987,6 +995,108 @@
       api.onTask = function () { inp.value = ''; show(); }; api.state = function () { return { sel: inp.value }; }; api.reset = function () { inp.value = ''; show(); };
     });
     SC_TASKS.forEach(function (t) { t.test = function (s) { var r = run(s.sel); if (r.err) return r.err; return JSON.stringify(r.v) === JSON.stringify(t.want) ? true : 'Your selector matched ' + JSON.stringify(r.v) + '.'; }; });
+  };
+
+  /* ================= WEB LAB (HTML / CSS / JS in a sandboxed preview) and FILES LAB ================= */
+  function sliceTasks(arr, el) {
+    var s = parseInt(el.getAttribute('data-start'), 10), c = parseInt(el.getAttribute('data-count'), 10);
+    if (isNaN(s) || s < 0 || s >= arr.length) return arr;
+    return arr.slice(s, s + (isNaN(c) || c < 1 ? arr.length : c));
+  }
+  var WEB_TASKS = [
+    { q: 'Add an h1 heading with any text inside the body, then press Run.', start: '<body>\n  <!-- write your h1 heading here -->\n</body>', tip: '<h1>My Shop</h1>', check: 'var h=document.querySelector("h1");return h&&h.textContent.trim().length>0?true:"I could not find an h1 with text in it."' },
+    { q: 'Add a paragraph (p) and a link (a) that has an href.', start: '<body>\n  <h1>My Shop</h1>\n  <!-- add a paragraph and a link here -->\n</body>', tip: '<p>Welcome!</p>  and  <a href="https://example.com">Visit us</a>', check: 'var p=document.querySelector("p"),a=document.querySelector("a[href]");if(!p||!p.textContent.trim())return "Add a p with some text.";if(!a||!a.textContent.trim())return "Add an a element with an href and some link text.";return true' },
+    { q: 'Make a bulleted list (ul) with 3 list items (li).', start: '<body>\n  <h1>Shopping list</h1>\n  <!-- add your list here -->\n</body>', tip: '<ul><li>Maize</li><li>Beans</li><li>Rice</li></ul>', check: 'var l=document.querySelectorAll("ul > li");return l.length===3?true:"Found "+l.length+" list items inside a ul. You need exactly 3."' },
+    { q: 'Build a table with 2 rows and 2 columns.', start: '<body>\n  <!-- build your table here -->\n</body>', tip: '<table><tr><td>A</td><td>B</td></tr><tr><td>C</td><td>D</td></tr></table>', check: 'var r=document.querySelectorAll("table tr");if(r.length<2)return "Add at least 2 rows (tr).";for(var i=0;i<r.length;i++){if(r[i].children.length<2)return "Each row needs at least 2 cells (td or th).";}return true' },
+    { q: 'Use CSS to change the colour of the h1 so it is no longer black.', start: '<style>\n  /* write your CSS here */\n</style>\n<body>\n  <h1>Welcome</h1>\n</body>', tip: 'h1 { color: green; }', check: 'var c=getComputedStyle(document.querySelector("h1")).color;return c!=="rgb(0, 0, 0)"?true:"The h1 is still black. Add a colour rule for h1."' },
+    { q: 'Make a class called .card with padding and a border, and use it on the div.', start: '<style>\n  /* style .card here */\n</style>\n<body>\n  <div class="card">Hello</div>\n</body>', tip: '.card { padding: 16px; border: 1px solid gray; }', check: 'var e=document.querySelector(".card");if(!e)return "Keep the div with class card.";var s=getComputedStyle(e);if(s.paddingTop==="0px")return "Add padding to .card.";if(s.borderTopWidth==="0px"||s.borderTopStyle==="none")return "Add a border to .card.";return true' },
+    { q: 'Use flexbox to put the three boxes side by side in one row.', start: '<style>\n  .row { /* make this a flex row */ }\n  .box { background: #cde; padding: 10px; margin: 4px; }\n</style>\n<body>\n  <div class="row">\n    <div class="box">1</div><div class="box">2</div><div class="box">3</div>\n  </div>\n</body>', tip: '.row { display: flex; }', check: 'var r=document.querySelector(".row"),b=document.querySelectorAll(".box");if(!r||b.length<3)return "Keep the .row with 3 .box items.";if(getComputedStyle(r).display.indexOf("flex")<0)return "Set display: flex on .row.";return b[0].offsetTop===b[2].offsetTop?true:"The boxes are not on one line yet."' },
+    { q: 'Make the button change the paragraph text when it is clicked.', start: '<body>\n  <p id="msg">Waiting...</p>\n  <button id="b">Click me</button>\n  <script>\n    // write your JavaScript here\n  </script>\n</body>', tip: 'document.getElementById("b").addEventListener("click", function () { document.getElementById("msg").textContent = "Thank you!"; });', check: 'var m=document.getElementById("msg"),b=document.getElementById("b");if(!m||!b)return "Keep the p#msg and button#b.";b.click();return m.textContent.trim()!=="Waiting..."?true:"Clicking the button did not change the text yet."' },
+    { q: 'Use a loop to put the numbers 1 to 5 into the list as li items.', start: '<body>\n  <ul id="list"></ul>\n  <script>\n    var list = document.getElementById("list");\n    // add a loop here\n  </script>\n</body>', tip: 'for (var i = 1; i <= 5; i++) { var li = document.createElement("li"); li.textContent = i; list.appendChild(li); }', check: 'var l=document.querySelectorAll("#list li");if(l.length!==5)return "Found "+l.length+" items. You need 5.";for(var i=0;i<5;i++){if(l[i].textContent.trim()!==String(i+1))return "Item "+(i+1)+" should say "+(i+1)+".";}return true' },
+    { q: 'Save the name "Amina" with localStorage, read it back, and show it inside #out. (Here localStorage lives only for this practice box.)', start: '<body>\n  <p id="out"></p>\n  <script>\n    // save then read the name here\n  </script>\n</body>', tip: 'localStorage.setItem("name", "Amina"); document.getElementById("out").textContent = localStorage.getItem("name");', check: 'var o=document.getElementById("out");return o&&o.textContent.trim()==="Amina"?true:"#out should show Amina, read back with localStorage.getItem."' }
+  ];
+  LABS.web = function (el) {
+    var mem = {}, token = 0, ta, frame, note;
+    function doc(code, t) {
+      var shim = 'var __m=' + JSON.stringify(mem).replace(/</g, '\\u003c') + ';var __s={getItem:function(k){return k in __m?__m[k]:null},setItem:function(k,v){__m[k]=String(v);parent.postMessage({tjweb:1,mem:__m},"*")},removeItem:function(k){delete __m[k];parent.postMessage({tjweb:1,mem:__m},"*")},clear:function(){__m={};parent.postMessage({tjweb:1,mem:__m},"*")}};try{Object.defineProperty(window,"localStorage",{configurable:true,value:__s})}catch(e){}';
+      var rep = t ? 'window.addEventListener("load",function(){var r;try{r=(function(){' + t.check + '})()}catch(e){r="Something the check needs is missing or broken. Keep the starting code and add to it. ("+String(e.message).slice(0,70)+")"}parent.postMessage({tjweb:1,token:' + token + ',result:r},"*")});' : '';
+      return '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data:"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui,sans-serif;margin:12px}</style><script>' + shim + '<\/script></head><body>' + '</body></html>'.slice(0, 0) + code + '<script>' + rep + '<\/script></html>';
+    }
+    taskLab(el, 'Build a web page and see it live', 'Web', 'Edit the code, press Run, and the page appears below. It runs in a safe box that cannot reach the internet or your files.', WEB_TASKS, function (box, api) {
+      ta = h('textarea', { class: 'tj-code', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'HTML, CSS and JavaScript editor', rows: '11' });
+      frame = h('iframe', { class: 'tj-webframe', title: 'Live preview of your page', sandbox: 'allow-scripts' });
+      note = h('div', { class: 'tj-friendly', hidden: true, role: 'status' });
+      var run = h('button', { type: 'button', class: 'tj-btn' }, ['Run']);
+      var cur = null, last = null;
+      function go(checking) { token++; note.hidden = true; frame.srcdoc = doc(ta.value, checking ? cur : null); }
+      run.addEventListener('click', function () { go(false); });
+      ta.addEventListener('keydown', function (e) { if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); var s = ta.selectionStart; ta.value = ta.value.slice(0, s) + '  ' + ta.value.slice(ta.selectionEnd); ta.selectionStart = ta.selectionEnd = s + 2; } });
+      window.addEventListener('message', function (ev) {
+        var d = ev.data; if (!d || !d.tjweb || ev.source !== frame.contentWindow) return;
+        if (d.mem) { mem = d.mem; return; }
+        if (d.token === token && last) { last.resolve(d.result); last = null; }
+      });
+      box.appendChild(ta); box.appendChild(h('div', { class: 'tj-row' }, [run])); box.appendChild(note); box.appendChild(frame);
+      api.onTask = function (t) { cur = t; ta.value = t.start; mem = {}; go(false); };
+      api.state = function () { return { ta: ta, check: function () { return new Promise(function (resolve) { last = { resolve: resolve }; go(true); setTimeout(function () { if (last) { last.resolve('The page did not finish loading. Check for a script that never ends.'); last = null; } }, 3000); }); } }; };
+      api.reset = function () { ta.value = cur.start; mem = {}; go(false); };
+      api.async = true;
+    });
+  };
+
+  /* --- files lab: a pretend file manager --- */
+  var FILE_TASKS = [
+    { q: 'Create a new folder called Invoices inside Documents.', tip: 'Open Documents, press New folder, type Invoices.', test: function (s) { var d = s.find('/Documents'); return d && d.kids.some(function (k) { return k.t === 'd' && k.n === 'Invoices'; }) ? true : 'There is no folder named Invoices inside Documents yet. Names must match exactly.'; } },
+    { q: 'Rename the file budget.xlsx to Budget-2026.xlsx.', tip: 'Select budget.xlsx in Documents, press Rename.', test: function (s) { var d = s.find('/Documents'); return d.kids.some(function (k) { return k.n === 'Budget-2026.xlsx'; }) && !d.kids.some(function (k) { return k.n === 'budget.xlsx'; }) ? true : 'The file should now be called Budget-2026.xlsx (check capital letters and the .xlsx ending).'; } },
+    { q: 'Move letter.docx from Documents into the Letters folder (cut, not copy).', tip: 'Select letter.docx, press Move to, choose Letters.', test: function (s) { var d = s.find('/Documents'), l = s.find('/Documents/Letters'); return l && l.kids.some(function (k) { return k.n === 'letter.docx'; }) && !d.kids.some(function (k) { return k.n === 'letter.docx'; }) ? true : 'letter.docx should be inside Letters and no longer directly in Documents.'; } },
+    { q: 'Copy photo1.jpg from Pictures into Documents. The original must stay in Pictures.', tip: 'Select photo1.jpg in Pictures, press Copy to, choose Documents.', test: function (s) { var p = s.find('/Pictures'), d = s.find('/Documents'); return p.kids.some(function (k) { return k.n === 'photo1.jpg'; }) && d.kids.some(function (k) { return k.n === 'photo1.jpg'; }) ? true : 'photo1.jpg must exist in both Pictures and Documents.'; } },
+    { q: 'Delete old-notes.txt from Documents, then restore it from the Recycle Bin.', tip: 'Delete it, open Recycle Bin, select it, press Restore.', test: function (s) { var d = s.find('/Documents'); return s.log.indexOf('deleted:old-notes.txt') >= 0 && s.log.indexOf('restored:old-notes.txt') >= 0 && d.kids.some(function (k) { return k.n === 'old-notes.txt'; }) ? true : 'old-notes.txt must be deleted first and then restored back into Documents.'; } },
+    { q: 'Use the search box to find files with "budget" in the name.', tip: 'Type budget in the search box and press Search.', test: function (s) { return s.searched === 'budget' ? true : 'Type budget in the search box and press Search.'; } }
+  ];
+  function mkTree() {
+    function f(n) { return { t: 'f', n: n }; }
+    function d(n, k) { return { t: 'd', n: n, kids: k || [] }; }
+    return d('This PC', [d('Documents', [f('letter.docx'), f('budget.xlsx'), f('old-notes.txt'), d('Letters')]), d('Pictures', [f('photo1.jpg'), f('photo2.jpg')]), d('Downloads', [f('setup.zip'), f('budget-draft.xlsx')]), d('Desktop')]);
+  }
+  LABS.files = function (el) {
+    var root, cwd, sel, bin, log, searched, list, bar, pathEl, msg, mode;
+    function reset() { root = mkTree(); cwd = '/'; sel = null; bin = []; log = []; searched = ''; mode = 'dir'; }
+    function find(p) { var cur = root; if (p === '/' || !p) return cur; var parts = p.split('/').filter(Boolean); for (var i = 0; i < parts.length; i++) { var nx = null; (cur.kids || []).forEach(function (k) { if (k.t === 'd' && k.n === parts[i]) nx = k; }); if (!nx) return null; cur = nx; } return cur; }
+    function allFolders(n, p, out) { out = out || []; out.push([n.n, p]); (n.kids || []).forEach(function (k) { if (k.t === 'd') allFolders(k, p === '/' ? '/' + k.n : p + '/' + k.n, out); }); return out; }
+    function walk(n, p, fn) { (n.kids || []).forEach(function (k) { var q = p === '/' ? '/' + k.n : p + '/' + k.n; fn(k, q, n); if (k.t === 'd') walk(k, q, fn); }); }
+    function say(t) { msg.textContent = t; msg.hidden = !t; }
+    function uniqueName(dir, n) { var base = n, i = 1; while ((dir.kids || []).some(function (k) { return k.n === n; })) { var dot = base.lastIndexOf('.'); n = dot > 0 ? base.slice(0, dot) + ' - Copy' + (i > 1 ? ' (' + i + ')' : '') + base.slice(dot) : base + ' - Copy' + (i > 1 ? ' (' + i + ')' : ''); i++; } return n; }
+    function paint() {
+      clear(list); var d = find(cwd); pathEl.textContent = (cwd === '/' ? 'This PC' : 'This PC' + cwd.replace(/\//g, ' > '));
+      if (mode === 'bin') { pathEl.textContent = 'Recycle Bin'; if (!bin.length) list.appendChild(h('li', { class: 'tj-fempty', text: 'The Recycle Bin is empty.' })); bin.forEach(function (b, i) { var li = h('li', { class: 'tj-fitem' + (sel === 'bin' + i ? ' tj-sel' : ''), tabindex: '0', text: '📄 ' + b.item.n + '  (from ' + b.from + ')' }); li.addEventListener('click', function () { sel = 'bin' + i; paint(); }); list.appendChild(li); return; }); return; }
+      if (mode === 'search') { pathEl.textContent = 'Search results for "' + searched + '"'; var found = 0; walk(root, '/', function (k, q) { if (k.t === 'f' && k.n.toLowerCase().indexOf(searched.toLowerCase()) >= 0) { found++; list.appendChild(h('li', { class: 'tj-fitem', text: '📄 ' + k.n + '  (' + q + ')' })); } }); if (!found) list.appendChild(h('li', { class: 'tj-fempty', text: 'No files match.' })); return; }
+      if (cwd !== '/') { var up = h('li', { class: 'tj-fitem', tabindex: '0', text: '⬆ Up one folder' }); up.addEventListener('click', function () { cwd = cwd.split('/').slice(0, -1).join('/') || '/'; sel = null; paint(); }); list.appendChild(up); }
+      if (!d.kids.length) list.appendChild(h('li', { class: 'tj-fempty', text: 'This folder is empty.' }));
+      d.kids.forEach(function (k) { var li = h('li', { class: 'tj-fitem' + (sel === k.n ? ' tj-sel' : ''), tabindex: '0', text: (k.t === 'd' ? '📁 ' : '📄 ') + k.n }); li.addEventListener('click', function () { sel = k.n; paint(); }); li.addEventListener('dblclick', function () { if (k.t === 'd') { cwd = cwd === '/' ? '/' + k.n : cwd + '/' + k.n; sel = null; paint(); } }); li.addEventListener('keydown', function (e) { if (e.key === 'Enter') { if (k.t === 'd') { cwd = cwd === '/' ? '/' + k.n : cwd + '/' + k.n; sel = null; paint(); } else { sel = k.n; paint(); } } }); list.appendChild(li); });
+    }
+    taskLab(el, 'Practise file management', 'Files', 'A pretend computer. Click an item to select it, double-click a folder to open it, then use the buttons. Nothing here touches your real files.', FILE_TASKS, function (box, api) {
+      reset(); pathEl = h('div', { class: 'tj-fpath' }); list = h('ul', { class: 'tj-flist', 'aria-label': 'Files and folders' }); msg = h('div', { class: 'tj-friendly', hidden: true, role: 'status' });
+      var inp = h('input', { type: 'text', class: 'tj-finp', placeholder: 'Name or search', 'aria-label': 'Name for new folder, rename, or search' });
+      function B(t, fn) { var b = h('button', { type: 'button', class: 'tj-btn tj-ghost' }, [t]); b.addEventListener('click', function () { say(''); fn(); }); return b; }
+      function selItem() { var d = find(cwd), it = null; (d.kids || []).forEach(function (k) { if (k.n === sel) it = k; }); return it; }
+      function chooseDest(label, done) { var opts = allFolders(root, '/'); var s = h('select', { 'aria-label': label }, opts.map(function (o) { return h('option', { value: o[1], text: o[1] === '/' ? 'This PC' : o[1].slice(1).replace(/\//g, ' > ') }); })); var ok = h('button', { type: 'button', class: 'tj-btn' }, ['Go']); var wrap = h('div', { class: 'tj-row' }, [h('label', { text: label }), s, ok]); ok.addEventListener('click', function () { wrap.remove(); done(s.value); }); box.insertBefore(wrap, list); }
+      var bar1 = h('div', { class: 'tj-row' }, [
+        B('New folder', function () { if (mode !== 'dir') { mode = 'dir'; paint(); } var n = inp.value.trim(); if (!n) { say('Type a name in the box first.'); return; } var d = find(cwd); if (d.kids.some(function (k) { return k.n === n; })) { say('That name already exists here.'); return; } d.kids.push({ t: 'd', n: n, kids: [] }); inp.value = ''; paint(); }),
+        B('Rename', function () { var it = selItem(), n = inp.value.trim(); if (!it) { say('Click a file or folder first.'); return; } if (!n) { say('Type the new name in the box first.'); return; } var d = find(cwd); if (d.kids.some(function (k) { return k.n === n; })) { say('That name already exists here.'); return; } it.n = n; sel = n; inp.value = ''; paint(); }),
+        B('Copy to', function () { var it = selItem(); if (!it || it.t === 'd') { say('Click a file first (folders cannot be copied here).'); return; } chooseDest('Copy to:', function (p) { var dst = find(p); dst.kids.push({ t: 'f', n: uniqueName(dst, it.n) }); paint(); }); }),
+        B('Move to', function () { var it = selItem(); if (!it || it.t === 'd') { say('Click a file first (folders cannot be moved here).'); return; } chooseDest('Move to:', function (p) { var src = find(cwd), dst = find(p); if (dst === src) return; src.kids = src.kids.filter(function (k) { return k !== it; }); dst.kids.push({ t: 'f', n: uniqueName(dst, it.n) }); sel = null; paint(); }); }),
+        B('Delete', function () { var it = selItem(); if (!it) { say('Click a file or folder first.'); return; } var d = find(cwd); d.kids = d.kids.filter(function (k) { return k !== it; }); bin.push({ item: it, from: cwd === '/' ? 'This PC' : cwd.slice(1).replace(/\//g, ' > '), path: cwd }); log.push('deleted:' + it.n); sel = null; say('Moved to the Recycle Bin. You can still restore it.'); paint(); })
+      ]);
+      var bar2 = h('div', { class: 'tj-row' }, [
+        B('Recycle Bin', function () { mode = 'bin'; sel = null; paint(); }),
+        B('Restore', function () { if (mode !== 'bin' || sel === null || String(sel).indexOf('bin') !== 0) { say('Open the Recycle Bin and click an item first.'); return; } var i = +sel.slice(3), b = bin[i]; var dst = find(b.path) || root; dst.kids.push(b.item); bin.splice(i, 1); log.push('restored:' + b.item.n); sel = null; mode = 'dir'; cwd = b.path; paint(); }),
+        B('Search', function () { var n = inp.value.trim(); if (!n) { say('Type what to look for in the box first.'); return; } searched = n; mode = 'search'; paint(); }),
+        B('Back to files', function () { mode = 'dir'; paint(); })
+      ]);
+      box.appendChild(pathEl); box.appendChild(inp); box.appendChild(bar1); box.appendChild(bar2); box.appendChild(msg); box.appendChild(list); paint();
+      api.state = function () { return { find: find, log: log, searched: mode === 'search' || searched ? searched : '' }; };
+      api.reset = function () { reset(); inp.value = ''; say(''); paint(); };
+    });
   };
 
   /* ================= hydrate ================= */

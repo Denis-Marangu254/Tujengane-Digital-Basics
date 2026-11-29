@@ -1,3 +1,8 @@
+## Four new password-gated courses + celebration
+- Computer Proficiency, Excel Skills, Web Development and Database Fundamentals are live (replacing "Coming soon"), each with its own password, server-side gate, quizzes, worked examples, case studies and hands-on labs (new web-page and files labs).
+- Set on Vercel: COURSE_PASSWORD_PROFICIENCY, COURSE_PASSWORD_EXCELSKILLS, COURSE_PASSWORD_WEBDEV, COURSE_PASSWORD_DATABASE, then redeploy. Temp codes work via playground/temp-access.
+- Last-slide celebration now runs 4 seconds of flowers and balloons, then stops.
+
 ## Interventions round
 - Review-debt rule: with 3 or more overdue reviews, opening a lesson you have not seen shows "Review first" (Open my review list, or Skip for 1 hour).
 - Guided labs: Linux terminal, Git, API response reading, web-scraping selectors (all simulated, safe, no network). In the Playground and the Web Data & APIs lesson.

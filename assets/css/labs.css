@@ -137,3 +137,19 @@
 .tj-lab input.tj-termin { background: transparent; color: #d7f5e3; border: 0; font-family: ui-monospace, Consolas, monospace; padding: .4rem 0; }
 .tj-lab > div > .tj-term:only-of-type { border-radius: .55rem; }
 .tj-lab pre.tj-term { border-radius: .55rem .55rem 0 0; }
+/* web + files labs, case study, flow diagram */
+.tj-webframe { width: 100%; min-height: 12rem; border: 1px solid #c4d3ca; border-radius: .5rem; background: #fff; margin-top: .5rem; }
+.tj-fpath { font-weight: 700; margin: .5rem 0; color: #256d4f; }
+.tj-flist { list-style: none; padding: 0; margin: .5rem 0; border: 1px solid #d9e6df; border-radius: .5rem; max-height: 15rem; overflow: auto; background: #fff; }
+.tj-fitem, .tj-fempty { padding: .55rem .75rem; border-bottom: 1px solid #eef3f0; cursor: pointer; }
+.tj-fempty { color: #667; cursor: default; }
+.tj-fitem:hover { background: #f3faf6; }
+.tj-fitem.tj-sel { background: #dff3e8; font-weight: 700; }
+.tj-fitem:focus-visible { outline: 2px solid #256d4f; outline-offset: -2px; }
+.tj-finp { width: 100%; box-sizing: border-box; margin: .3rem 0; }
+.tj-flow { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 1rem 0; }
+.tj-flowbox { background: #eef7f2; border: 1px solid #b9dcc9; border-left: 4px solid #49a078; color: #1f2937; border-radius: .5rem; padding: .5rem .7rem; font-weight: 600; font-size: .92rem; }
+.tj-flowarrow { color: #256d4f; font-weight: 800; }
+.tj-case { background: #fffbea; border: 1px solid #f3df8a; border-left: 4px solid #facc15; border-radius: .6rem; padding: .8rem 1rem; margin: 1rem 0; color: #3a3a3a; }
+.tj-case p { margin: 0; }
+@media (max-width: 600px) { .tj-flow { flex-direction: column; align-items: stretch; } .tj-flowarrow { transform: rotate(90deg); align-self: center; } }

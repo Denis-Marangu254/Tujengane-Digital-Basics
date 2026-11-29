@@ -41,7 +41,7 @@
   <h2 style="margin-top:0">Sign in to practise</h2>
   <p class="note">Use the same password or temporary code you use for your course. Everything here runs in your own browser. Nothing you type is sent anywhere or saved on our servers.</p>
   <label for="course">Your course</label>
-  <select id="course"><option value="literacy">Computer Literacy</option><option value="analyst">Analyst Pro</option></select>
+  <select id="course"><option value="literacy">Computer Literacy</option><option value="analyst">Analyst Pro</option><option value="webdev">Web Development</option><option value="database">Database Fundamentals</option><option value="excelskills">Excel Skills Assessment</option><option value="proficiency">Computer Proficiency</option></select>
   <label for="pw">Password or access code</label>
   <div class="pwrow"><input id="pw" class="pw" type="password" autocomplete="off" autocapitalize="off" aria-describedby="msg"><button type="button" id="eye" class="eye" aria-label="Show password" aria-pressed="false">Show</button></div>
   <button id="go" class="tj-btn" type="button" style="margin-top:14px;width:100%">Sign in</button>
@@ -85,7 +85,7 @@
 <script src="/assets/js/tutor.js" defer></script>
 <script>
 (function(){
-  var API={literacy:'/api/literacy',analyst:'/api/analyst'};
+  var API={literacy:'/api/literacy',analyst:'/api/analyst',webdev:'/api/webdev',database:'/api/database',excelskills:'/api/excelskills',proficiency:'/api/proficiency'};
   var $=function(i){return document.getElementById(i)};
   var timer=null,poll=null,built=false,course='literacy';
   var EX=[
@@ -190,7 +190,7 @@
   var T=[['t-py','p-py'],['t-sq','p-sq'],['t-cy','p-cy'],['t-tk','p-tk']];
   T.forEach(function(t){$(t[0]).addEventListener('click',function(){T.forEach(function(u){$(u[0]).setAttribute('aria-selected',u[0]===t[0]);$(u[1]).hidden=u[0]!==t[0]})})});
   // restore existing session
-  ['literacy','analyst'].reduce(function(p,c){return p.then(function(ok){
+  ['literacy','analyst','webdev','database','excelskills','proficiency'].reduce(function(p,c){return p.then(function(ok){
     if(ok)return true;
     return fetch(API[c],{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
       if(d&&Array.isArray(d.modules)){course=c;$('course').value=c;unlock(d);return true}return false}).catch(function(){return false});

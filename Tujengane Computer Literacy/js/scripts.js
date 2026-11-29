@@ -3,17 +3,8 @@
 let modules = [];
 
 // Celebration helpers (non-destructive) — reuse confetti library and cheerAudio in page
-var _confettiIntervalCL = null;
-function startCelebrationCL() {
-    if (_confettiIntervalCL) return;
-    var particleCount = window.innerWidth < 600 ? 40 : 80;
-    _confettiIntervalCL = setInterval(function(){ if (typeof confetti === 'function') confetti({ particleCount: particleCount, spread: 100, origin: { y: 0.6 } }); }, 800);
-    try { var cheer = document.getElementById('cheerAudio'); if (cheer) { cheer.loop = true; cheer.volume = 0.7; cheer.play().catch(function(){}); } } catch(e) {}
-}
-function stopCelebrationCL() {
-    if (_confettiIntervalCL) { clearInterval(_confettiIntervalCL); _confettiIntervalCL = null; }
-    try { var cheer = document.getElementById('cheerAudio'); if (cheer) { cheer.pause(); cheer.currentTime = 0; } } catch(e) {}
-}
+function startCelebrationCL() { try { if (window.TJCelebrate) window.TJCelebrate.run(); } catch (e) {} }
+function stopCelebrationCL() { try { if (window.TJCelebrate) window.TJCelebrate.stop(); } catch (e) {} }
 
 const welcomeSlide = {
     title: "Welcome to Tujengane Computer Literacy",

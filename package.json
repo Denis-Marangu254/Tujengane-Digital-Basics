@@ -6,7 +6,7 @@
   "scripts": {
     "build:css": "tailwindcss -c tailwind.config.js -i src/tailwind.input.css -o assets/css/tailwind.css --minify",
     "watch:css": "tailwindcss -c tailwind.config.js -i src/tailwind.input.css -o assets/css/tailwind.css --watch",
-    "test": "node --test tests/course-api.test.js tests/chrome-css.test.js tests/product-page.test.js tests/layers.test.js tests/scroll-css.test.js tests/pay-modal.test.js tests/payment-proof.test.js tests/temp-access.test.js tests/labs-content.test.js tests/tutor.test.js tests/batch-files.test.js tests/tutor-golden.test.js",
+    "test": "node --test tests/course-api.test.js tests/chrome-css.test.js tests/product-page.test.js tests/layers.test.js tests/scroll-css.test.js tests/pay-modal.test.js tests/payment-proof.test.js tests/temp-access.test.js tests/labs-content.test.js tests/tutor.test.js tests/batch-files.test.js tests/tutor-golden.test.js tests/newcourses.test.js",
     "check:scroll": "python tools/responsive-check/reach.py",
     "check:behave": "python tools/responsive-check/behave.py",
     "check": "npm run check:scroll && npm run check:behave",

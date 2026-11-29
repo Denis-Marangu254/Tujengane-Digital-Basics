@@ -18,12 +18,19 @@ if not exist ".env.local" (
 )
 
 echo.
-echo  Which course?   1 = Analyst Pro     2 = Computer Literacy
-set /p CHOICE= Type 1 or 2 and press Enter: 
+echo  Which course?
+echo    1 = Analyst Pro          2 = Computer Literacy
+echo    3 = Web Development      4 = Database Fundamentals
+echo    5 = Excel Skills         6 = Computer Proficiency
+set /p CHOICE= Type 1 to 6 and press Enter: 
 if "%CHOICE%"=="1" set COURSE=analyst
 if "%CHOICE%"=="2" set COURSE=literacy
+if "%CHOICE%"=="3" set COURSE=webdev
+if "%CHOICE%"=="4" set COURSE=database
+if "%CHOICE%"=="5" set COURSE=excelskills
+if "%CHOICE%"=="6" set COURSE=proficiency
 if not defined COURSE (
-  echo  Please type 1 or 2.
+  echo  Please type a number from 1 to 6.
   pause
   exit /b 1
 )

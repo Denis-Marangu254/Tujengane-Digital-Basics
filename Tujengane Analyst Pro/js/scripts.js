@@ -3,31 +3,13 @@
 let modules = [];
 
     // Celebration helpers (reuse global confetti library and audio element)
-    var _confettiInterval = null;
     function startCelebration() {
-        // Avoid multiple intervals
-        if (_confettiInterval) return;
-        // Fire confetti in bursts; reduce intensity on small screens
-        var particleCount = window.innerWidth < 600 ? 40 : 80;
-        _confettiInterval = setInterval(function(){
-            if (typeof confetti === 'function') {
-                confetti({ particleCount: particleCount, spread: 100, origin: { y: 0.6 } });
-            }
-        }, 800);
-        // play audio if available
-        try {
-            var cheer = document.getElementById('cheerAudio');
-            if (cheer) {
-                cheer.loop = true;
-                cheer.volume = 0.7;
-                cheer.play().catch(function(){});
-            }
-        } catch (e) {}
+        // 4 seconds of falling flowers and balloons with a short cheer (see assets/js/celebrate.js)
+        try { if (window.TJCelebrate) window.TJCelebrate.run(); } catch (e) {}
     }
 
     function stopCelebration() {
-        if (_confettiInterval) { clearInterval(_confettiInterval); _confettiInterval = null; }
-        try { var cheer = document.getElementById('cheerAudio'); if (cheer) { cheer.pause(); cheer.currentTime = 0; } } catch(e) {}
+        try { if (window.TJCelebrate) window.TJCelebrate.stop(); } catch (e) {}
     }
 const welcomeSlide = {
     title: "Welcome to Tujengane Analyst Pro",

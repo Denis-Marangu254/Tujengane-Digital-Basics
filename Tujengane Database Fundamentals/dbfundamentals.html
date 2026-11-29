@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tujengane Database Fundamentals – DericBI</title>
+
+  <!-- ✅ Security Meta Tags -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; script-src 'self' https: 'unsafe-inline' 'unsafe-eval'; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https: wss:; font-src 'self' https: data:; frame-src 'self' https:; object-src 'none';" />
+
+  <!-- ✅ Amplitude Analytics -->
+  <script async src="https://cdn.amplitude.com/script/5a4bb01b3841a994768853dd53f10382.js" id="tj-amp"></script>
+  <script>
+    window.addEventListener("load", function () { var n = 0; (function go() { if (window.amplitude && window.amplitude.init) { if (window.sessionReplay) window.amplitude.add(window.sessionReplay.plugin({sampleRate: 1})); window.amplitude.init("5a4bb01b3841a994768853dd53f10382", { fetchRemoteConfig: true, autocapture: true }); } else if (n++ < 40) setTimeout(go, 250); })(); });
+  </script>
+
+  <!-- ✅ Google Analytics -->
+  <meta name="google-site-verification" content="Jy01n_QNsBr6VEkwL0RMSE-ya0yPNywvSnNEdO6_TcE" />
+  <meta name="google-site-verification" content="atXrWwnfuGsW-bG32kFaaYl_7cX59LFFuawPIoGcPYk" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZJM885LMLJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-ZJM885LMLJ');
+  </script>
+
+  <!-- ✅ SEO Meta -->
+  <meta name="description" content="Tujengane Database Fundamentals by DericBI – 8-module digital skills curriculum. Free, practical, and beginner-friendly. Open to learners and SMEs worldwide." />
+  <meta name="keywords" content="Tujengane Database Fundamentals, DericBI, Digital Skills Kenya, Nigeria, Africa, global learners, Deric Marangu, Computer Basics, Business Intelligence, SME computing, ICT training" />
+  <meta name="author" content="Deric Marangu" />
+  <meta name="email" content="dericmarangu@gmail.com" />
+  <meta name="telephone" content="+254791360805" />
+
+  <!-- ✅ Social Profiles -->
+  <meta property="og:see_also" content="https://linkedin.com/in/deric-marangu-134340297" />
+  <meta property="og:see_also" content="https://x.com/Dericmwiti" />
+  <meta property="og:see_also" content="https://web.facebook.com/deric.aldertrax" />
+  <meta property="og:see_also" content="https://www.facebook.com/dericbiservices/" />
+  <meta property="og:see_also" content="https://wa.me/254791360805" />
+
+  <!-- ✅ Open Graph Meta -->
+  <meta property="og:title" content="Tujengane Database Fundamentals – DericBI" />
+  <meta property="og:description" content="Learn digital skills with Tujengane Database Fundamentals by DericBI. Free 8-module course by Deric Marangu. Open to global learners and SMEs." />
+  <meta property="og:image" content="https://dericbiskills.vercel.app/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://dericbiskills.vercel.app/Tujengane%20Database%20Fundamentals/dbfundamentals.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DericBI" />
+  <meta property="og:locale" content="en" />
+
+  <!-- ✅ Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tujengane Database Fundamentals – DericBI" />
+  <meta name="twitter:description" content="Practical database fundamentals course by Deric Marangu. Open to global learners and SMEs." />
+  <meta name="twitter:image" content="https://dericbiskills.vercel.app/assets/og-image.png" />
+  <meta name="twitter:creator" content="@Dericmwiti" />
+  <meta name="twitter:site" content="@Dericmwiti" />
+
+  <!-- ✅ Favicons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicons/android-chrome-192x192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicons/android-chrome-512x512.png" />
+  <link rel="shortcut icon" href="../assets/favicons/favicon.ico" />
+  <link rel="manifest" href="../assets/favicons/site.webmanifest" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <!-- ✅ Styling & Effects -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script data-goatcounter="https://deric-exes-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="./../Tujengane Computer Literacy/css/styles.css" />
+  <link rel="stylesheet" href="../assets/css/layers.css">
+  <link rel="stylesheet" href="../assets/css/labs.css">
+  <link rel="stylesheet" href="../assets/css/tutor.css">
+    <link rel="stylesheet" href="../assets/css/sidebar.css">
+
+  <!-- ✅ Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Tujengane Database Fundamentals – DericBI",
+    "description": "Free 8-module digital skills curriculum focused on digital skills, hosted by Deric Marangu through Tujengane and DericBI. Beginner-friendly and practical.",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+    "organizer": {
+      "@type": "Organization",
+      "name": "DericBI",
+      "url": "https://dericbiskills.vercel.app",
+      "logo": "https://dericbiskills.vercel.app/assets/logo.png"
+    },
+    "location": {
+      "@type": "VirtualLocation",
+      "url": "https://dericbiskills.vercel.app/Tujengane%20Database%20Fundamentals/dbfundamentals.html"
+    },
+    "startDate": "2025-10-16",
+    "endDate": "2026-01-15",
+    "performer": {
+      "@type": "Person",
+      "name": "Deric Marangu"
+    },
+    "image": "https://dericbiskills.vercel.app/assets/logo.png",
+    "sameAs": [
+      "https://linkedin.com/in/deric-marangu-134340297",
+      "https://x.com/Dericmwiti",
+      "https://web.facebook.com/deric.aldertrax",
+      "https://www.facebook.com/dericbiservices/",
+      "https://wa.me/254791360805"
+    ]
+  }
+  </script>
+    <link rel="stylesheet" href="../assets/css/chrome.css">
+    <link rel="stylesheet" href="../assets/css/scroll.css">
+</head>
+<body>
+    <nav class="bg-[#49A078] text-white px-6 py-4 shadow-lg">
+        <div class="container mx-auto flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <img src="../assets/logo-128.png" alt="Tujengane Digital Skills Logo" class="h-10 w-10 rounded-full object-cover shadow-md border-2 border-white" style="border-radius:9999px;">
+                <span class="font-bold text-xl tracking-tight">Tujengane Digital Skills</span>
+            </div>
+            <div class="slogan-container">
+                <div class="slogan-marquee-track">
+                    <div class="slogan-marquee">Master Essential Computer Skills – Build Your Digital Foundation with Tujengane Database Fundamentals!</div>
+                    <div class="slogan-marquee">Master Essential Computer Skills – Build Your Digital Foundation with Tujengane Database Fundamentals!</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="hamburger" id="hamburger-btn"><i class="fas fa-bars"></i></button>
+                <ul class="nav-links flex gap-6 text-sm font-medium items-center shrink-0" id="nav-links">
+                    <li><a href="../index.html" class="nav-link hover:text-[#facc15] transition-colors">Home</a></li>
+                    <li><a href="../Tujengane data basics/databasics.html" class="nav-link hover:text-[#facc15] transition-colors">Data Basics</a></li>
+                     <li><a href="../computer basicss/computerbasicss.html" class="nav-link hover:text-[#facc15] transition-colors">Computer Basics</a></li>
+                    <li><a href="../Tujengane Analyst Pro/analystpro.html" class="nav-link hover:text-[#facc15] transition-colors">Data Literacy</a></li>
+                    <li><a href="https://dericbi.vercel.app" class="nav-link hover:text-[#facc15] transition-colors" target="_blank" rel="noopener noreferrer"><span style="color: black;">Deric</span><span style="color: #facc15;">BI</span></a></li>
+                </ul>
+                
+                <!-- Mobile Navigation Dropdown -->
+                <div class="mobile-nav-dropdown" id="mobile-nav-dropdown">
+                    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+                    <div class="mobile-nav-content">
+                        <div class="mobile-nav-header">
+                            <span class="mobile-nav-title">Navigation Menu</span>
+                            <button class="mobile-nav-close" id="mobile-nav-close">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <ul class="mobile-nav-links">
+                            <li><a href="../index.html" class="mobile-nav-link"><i class="fas fa-home"></i><span>Home</span></a></li>
+                            <li><a href="../Tujengane data basics/databasics.html" class="mobile-nav-link"><i class="fas fa-database"></i><span>Data Basics</span></a></li>
+                            <li><a href="../Tujengane Computer Literacy/computerliteracy.html" class="mobile-nav-link"><i class="fas fa-desktop"></i><span>Computer Literacy</span></a></li>
+                            <li><a href="https://dericbi.vercel.app" class="mobile-nav-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-bar"></i><span><span style="color: black;">Deric</span><span style="color: #facc15;">BI</span></span></a></li>
+                            <li class="mobile-nav-divider"></li>
+                            <li><a href="https://wa.me/254791360805" class="mobile-nav-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i><span>Contact Us</span></a></li>
+                            <li><a href="https://forms.gle/krViHXVaJKP2JARZ7" class="mobile-nav-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-user-plus"></i><span>Enroll Now</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="layout">
+        <aside class="sidebar" id="slide-nav-panel" data-scrollable="true">
+            <div class="sidebar-content">
+                <div class="module-toggle collapsed" data-module="0" tabindex="0"><span>1. Data, Information and Databases</span> <i class="fas fa-chevron-down"></i></div>
+                <div class="module-slides">
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="0" data-slide="0"><span class="slide-number">1.</span> Data and information: what is the difference?</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="0" data-slide="1"><span class="slide-number">2.</span> Why spreadsheets start to break down</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="0" data-slide="2"><span class="slide-number">3.</span> What is a database?</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="0" data-slide="3"><span class="slide-number">4.</span> The DBMS: the manager in the middle</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="0" data-slide="4"><span class="slide-number">5.</span> Relational databases and other kinds</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="0" data-slide="5"><span class="slide-number">6.</span> Real small-business examples</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="0" data-slide="6"><span class="slide-number">7.</span> Meet the sample shop database</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="0" data-slide="7"><span class="slide-number">8.</span> Lock It In: Module Recap</a></div>
+                </div>
+                <div class="module-toggle collapsed" data-module="1" tabindex="0"><span>2. Tables, Keys and Relationships</span> <i class="fas fa-chevron-down"></i></div>
+                <div class="module-slides">
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="1" data-slide="0"><span class="slide-number">1.</span> Tables, rows and columns</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="1" data-slide="1"><span class="slide-number">2.</span> Data types: what kind of value is it?</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="1" data-slide="2"><span class="slide-number">3.</span> Primary keys: a unique id for every row</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="1" data-slide="3"><span class="slide-number">4.</span> Foreign keys: how tables connect</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="1" data-slide="4"><span class="slide-number">5.</span> One-to-many relationships</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="1" data-slide="5"><span class="slide-number">6.</span> Many-to-many and the junction table</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="1" data-slide="6"><span class="slide-number">7.</span> Entity-relationship thinking</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="1" data-slide="7"><span class="slide-number">8.</span> Lock It In: Module Recap</a></div>
+                </div>
+                <div class="module-toggle collapsed" data-module="2" tabindex="0"><span>3. SQL Essentials: Reading Data</span> <i class="fas fa-chevron-down"></i></div>
+                <div class="module-slides">
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="2" data-slide="0"><span class="slide-number">1.</span> SELECT and FROM: asking for data</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="2" data-slide="1"><span class="slide-number">2.</span> WHERE: filtering rows</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="2" data-slide="2"><span class="slide-number">3.</span> AND, OR and brackets: combining conditions</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="2" data-slide="3"><span class="slide-number">4.</span> ORDER BY and LIMIT: sorting and top results</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="2" data-slide="4"><span class="slide-number">5.</span> DISTINCT: removing repeats</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="2" data-slide="5"><span class="slide-number">6.</span> LIKE: searching text patterns</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="2" data-slide="6"><span class="slide-number">7.</span> NULL: when a value is missing</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="2" data-slide="7"><span class="slide-number">8.</span> Aliases and putting it all together</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="2" data-slide="8"><span class="slide-number">9.</span> Lock It In: Module Recap</a></div>
+                </div>
+                <div class="module-toggle collapsed" data-module="3" tabindex="0"><span>4. SQL: Summarising and Joining</span> <i class="fas fa-chevron-down"></i></div>
+                <div class="module-slides">
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="3" data-slide="0"><span class="slide-number">1.</span> Aggregate functions: one answer from many rows</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="3" data-slide="1"><span class="slide-number">2.</span> COUNT in detail and what happens with NULL</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="3" data-slide="2"><span class="slide-number">3.</span> GROUP BY: one answer per group</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="3" data-slide="3"><span class="slide-number">4.</span> HAVING: filtering groups</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="3" data-slide="4"><span class="slide-number">5.</span> INNER JOIN: combining two tables</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="3" data-slide="5"><span class="slide-number">6.</span> LEFT JOIN: keep rows even without a match</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="3" data-slide="6"><span class="slide-number">7.</span> Joining three tables</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="3" data-slide="7"><span class="slide-number">8.</span> Order of clauses and building queries step by step</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="3" data-slide="8"><span class="slide-number">9.</span> Lock It In: Module Recap</a></div>
+                </div>
+                <div class="module-toggle collapsed" data-module="4" tabindex="0"><span>5. Changing Data Safely</span> <i class="fas fa-chevron-down"></i></div>
+                <div class="module-slides">
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="4" data-slide="0"><span class="slide-number">1.</span> CREATE TABLE: building your own table</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="4" data-slide="1"><span class="slide-number">2.</span> Constraints: rules the database enforces</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="4" data-slide="2"><span class="slide-number">3.</span> FOREIGN KEY and CHECK: protecting relationships and values</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="4" data-slide="3"><span class="slide-number">4.</span> INSERT: adding rows</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="4" data-slide="4"><span class="slide-number">5.</span> UPDATE: changing existing rows</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="4" data-slide="5"><span class="slide-number">6.</span> DELETE, and why WHERE matters so much</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="4" data-slide="6"><span class="slide-number">7.</span> Transactions and ACID in plain words</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="4" data-slide="7"><span class="slide-number">8.</span> A safe routine for changing data</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="4" data-slide="8"><span class="slide-number">9.</span> Lock It In: Module Recap</a></div>
+                </div>
+                <div class="module-toggle collapsed" data-module="5" tabindex="0"><span>6. Database Design</span> <i class="fas fa-chevron-down"></i></div>
+                <div class="module-slides">
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="5" data-slide="0"><span class="slide-number">1.</span> The Design Process: From Needs to Tables</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="5" data-slide="1"><span class="slide-number">2.</span> Finding Tables in the Requirements</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="5" data-slide="2"><span class="slide-number">3.</span> Keys and Relationships</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="5" data-slide="3"><span class="slide-number">4.</span> The Cost of Duplicate Data</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="5" data-slide="4"><span class="slide-number">5.</span> Normalisation: First and Second Normal Form</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="5" data-slide="5"><span class="slide-number">6.</span> Third Normal Form</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="5" data-slide="6"><span class="slide-number">7.</span> Naming and Layout Conventions</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="5" data-slide="7"><span class="slide-number">8.</span> Indexes in Plain Words</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="5" data-slide="8"><span class="slide-number">9.</span> Lock It In: Module Recap</a></div>
+                </div>
+                <div class="module-toggle collapsed" data-module="6" tabindex="0"><span>7. Administration, Security and Good Practice</span> <i class="fas fa-chevron-down"></i></div>
+                <div class="module-slides">
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="6" data-slide="0"><span class="slide-number">1.</span> Users, Permissions and Least Privilege</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="6" data-slide="1"><span class="slide-number">2.</span> Backups and Restore Tests</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="6" data-slide="2"><span class="slide-number">3.</span> SQL Injection: How It Happens</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="6" data-slide="3"><span class="slide-number">4.</span> Stopping SQL Injection</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="6" data-slide="4"><span class="slide-number">5.</span> Privacy and Kenya's Data Protection Act, 2019</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="6" data-slide="5"><span class="slide-number">6.</span> SQLite, MySQL and PostgreSQL: What Differs</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="6" data-slide="6"><span class="slide-number">7.</span> Performance Basics</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="6" data-slide="7"><span class="slide-number">8.</span> Good Practice Checklist and Review</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="6" data-slide="8"><span class="slide-number">9.</span> Lock It In: Module Recap</a></div>
+                </div>
+                <div class="module-toggle collapsed" data-module="7" tabindex="0"><span>8. Capstone: Design and Query a Shop Database</span> <i class="fas fa-chevron-down"></i></div>
+                <div class="module-slides">
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="7" data-slide="0"><span class="slide-number">1.</span> The Brief: A Database for a Small Shop</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="7" data-slide="1"><span class="slide-number">2.</span> Design: Entities, Keys and Relationships</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="7" data-slide="2"><span class="slide-number">3.</span> Build: Create and Fill Your Own Table</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="7" data-slide="3"><span class="slide-number">4.</span> Queries 1: Totals and Groups</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="7" data-slide="4"><span class="slide-number">5.</span> Queries 2: Joins, Ranking and Time</a></div>
+                    <div class="sidebar-item"><a href="#" class="sidebar-link" data-module="7" data-slide="5"><span class="slide-number">6.</span> Self-Review Rubric and Next Steps</a></div>
+                </div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="max-w-5xl w-full mx-auto relative z-10">
+                <div class="slide-number-display" id="slide-number-display">Slide <span id="current-slide">0</span> of <span id="total-slides">0</span></div>
+                <div class="slide-container-wrapper relative">
+                    <div id="slide-container" class="slide active"></div>
+                    <div class="navigation" id="slide-navigation">
+                        <button class="nav-btn" id="prevBtn" disabled data-tip="Go to previous slide">← Previous</button>
+                        <button class="nav-btn" id="nextBtn" disabled data-tip="Go to next slide">Next →</button>
+                    </div>
+                </div>
+                <!-- Slide number and navigation always visible everywhere -->
+            </div>
+        </main>
+    </div>
+    
+    <!-- Navigation feedback indicators -->
+    <div id="nav-feedback-left" class="nav-feedback left">
+        <i class="fas fa-chevron-left"></i>
+        <span>Previous</span>
+    </div>
+    <div id="nav-feedback-right" class="nav-feedback right">
+        <i class="fas fa-chevron-right"></i>
+        <span>Next</span>
+    </div>
+    
+    <footer class="footer">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 footer-logo">
+                <img src="../assets/logo-128.png" alt="Tujengane Digital Skills Logo" class="h-10 w-10 rounded-full object-cover shadow-md border-2 border-white" style="border-radius:9999px;">
+                <span class="font-extrabold text-lg text-gray-800 tracking-wide">Tujengane Digital Skills</span>
+            </div>
+            <div class="footer-socials">
+                <a href="https://wa.me/254791360805" target="_blank" rel="noopener noreferrer" class="footer-link"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:dericmarangu@gmail.com" class="footer-link" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://web.facebook.com/deric.aldertrax" target="_blank" rel="noopener noreferrer" class="footer-link"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.facebook.com/dericbiservices/" target="_blank" rel="noopener noreferrer" class="footer-link" title="dericBI Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.linkedin.com/in/deric-marangu-134340297/" target="_blank" rel="noopener noreferrer" class="footer-link"><i class="fab fa-linkedin"></i></a>
+                <a href="https://x.com/Dericmwiti" target="_blank" rel="noopener noreferrer" class="footer-link"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/dericmarangu/" target="_blank" rel="noopener noreferrer" class="footer-link"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="text-xs text-gray-500 footer-copyright" style="text-align: center;">
+                &copy; <span data-year>2025</span> TDS powered by <span class="deric-part">deric</span><span class="bi-part">BI</span><br>
+                <a href="https://dericmarangu.vercel.app" target="_blank" rel="noopener noreferrer" class="text-xs text-gray-400 hover:text-gray-600 transition-colors duration-200">
+                    <img src="../assets/images/profile-64.png" alt="Deric Marangu" class="inline h-4 w-4 rounded-full mr-1" style="border-radius:9999px;">
+                    Developed by Deric Marangu
+                </a>
+            </div>
+        </div>
+    </footer>
+    <button id="floatingHomeBtn" class="fixed text-white p-3 rounded-full shadow-lg cursor-pointer transition-all flex items-center justify-center w-12 h-12" style="display:none; background: rgba(73, 160, 120, 0.7); backdrop-filter: blur(8px); opacity: 0.8;" title="Navigation Menu">
+        <i class="fas fa-bars text-xl"></i>
+    </button>
+    <div id="chatButton" onclick="toggleChat()" class="fixed bottom-60 right-6 bg-[#49A078] text-white p-3 rounded-full shadow-lg cursor-pointer hover:bg-[#3e8865] transition-all z-50">
+        <i class="fas fa-comments"></i>
+    </div>
+    <div id="chatWidget" class="hidden fixed border border-gray-200 rounded-lg shadow-xl" style="background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px);">
+        <div class="bg-[#49A078] text-white p-3 rounded-t-lg">
+            <h4 class="font-semibold text-sm">💬 Quick Chat with <span style="color: black;">Deric</span><span style="color: #facc15;">BI</span></h4>
+        </div>
+        <div class="p-4 space-y-3">
+            <div class="bg-gray-100 p-2 rounded text-sm">
+                <strong><span style="color: black;">Deric</span><span style="color: #facc15;">BI</span> Bot:</strong> Hi! How can we help with your digital skills needs today?
+            </div>
+            <div class="space-y-2">
+                <a href="https://wa.me/254791360805?text=Hi%20DericBI,%20I%20need%20help%20with%20Database%20Fundamentals" target="_blank" class="block bg-green-500 text-white p-2 rounded text-center text-xs hover:bg-green-600 transition" rel="noopener noreferrer">
+                <a href="mailto:dericmarangu@gmail.com?subject=Database%20Fundamentals%20Inquiry" class="block bg-blue-500 text-white p-2 rounded text-center text-xs hover:bg-blue-600 transition">
+                    <i class="fas fa-envelope mr-1"></i>Email Us
+                </a>
+                <a href="mailto:dericmarangu@gmail.com?subject=Database%20Fundamentals%20Inquiry" class="block bg-blue-500 text-white p-2 rounded text-center text-xs hover:bg-blue-600 transition">
+                    <i class="fas fa-envelope mr-1"></i>Email Us
+                </a>
+                <button onclick="openModal('projectModal')" class="w-full bg-[#49A078] text-white p-2 rounded text-xs hover:bg-[#3e8865] transition">
+                    <i class="fas fa-rocket mr-1"></i>Start Learning Now
+                </button>
+            </div>
+            <p class="text-xs text-gray-500 text-center">
+                <i class="fas fa-clock mr-1"></i>Usually respond within 1 hour
+            </p>
+        </div>
+    </div>
+    <div id="chatOverlay" class="hidden fixed inset-0 z-40" style="background: transparent;"></div>
+    <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+        <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md relative">
+            <button onclick="closeModal('projectModal')" class="absolute top-2 right-3 text-gray-500 hover:text-red-500 text-xl">&times;</button>
+            <h2 class="text-lg font-bold mb-4 text-center text-[#49A078]">Choose Your Path</h2>
+            <p class="text-gray-600 text-center mb-6">Pick the option that suits your learning goals:</p>
+            <div class="flex flex-col gap-4">
+                <a href="https://forms.gle/krViHXVaJKP2JARZ7" target="_blank" class="block bg-[#49A078] hover:bg-[#3e8865] text-white text-center px-4 py-3 rounded-lg font-semibold shadow-md" rel="noopener noreferrer">
+                    📚 Enroll in Database Fundamentals
+                    <div class="tooltip">Join our 8-module digital skills course</div>
+                </a>
+                <a href="https://forms.gle/krViHXVaJKP2JARZ7" target="_blank" class="block bg-[#49A078] hover:bg-[#3e8865] text-white text-center px-4 py-3 rounded-lg font-semibold shadow-md" rel="noopener noreferrer">
+                    🚀 Request Custom Training
+                    <div class="tooltip">Get a tailored digital skills program</div>
+                </a>
+                <a href="https://forms.gle/krViHXVaJKP2JARZ7" target="_blank" class="block bg-[#49A078] hover:bg-[#3e8865] text-white text-center px-4 py-3 rounded-lg font-semibold shadow-md" rel="noopener noreferrer">
+                    ✅ Need Help with a Module?
+                    <div class="tooltip">Get support for specific topics</div>
+                </a>
+            </div>
+        </div>
+    </div>
+    <audio id="cheerAudio" src="../assets/audio/cheer.mp3" preload="none"></audio>
+    <script src="./js/scripts.js"></script>
+<script src="../assets/js/year.js" defer></script>
+<script src="../assets/js/celebrate.js" defer></script>
+<script src="../assets/js/labs.js" defer></script>
+<script src="../assets/js/tutor.js" defer></script>
+</body>
+</html>

@@ -34,7 +34,7 @@
   <p class="lead">Make a code for an online class. It stops working by itself. Your own password is not changed.</p>
   <form class="card" id="f" autocomplete="off">
     <label for="course">Course</label>
-    <select id="course"><option value="analyst">Analyst Pro</option><option value="literacy">Computer Literacy</option></select>
+    <select id="course"><option value="analyst">Analyst Pro</option><option value="literacy">Computer Literacy</option><option value="webdev">Web Development</option><option value="database">Database Fundamentals</option><option value="excelskills">Excel Skills Assessment</option><option value="proficiency">Computer Proficiency</option></select>
     <label for="mins">Lasts for</label>
     <select id="mins">
       <option value="60">1 hour</option><option value="120">2 hours</option><option value="180" selected>3 hours</option>
@@ -69,7 +69,7 @@
 (function(){
   document.querySelectorAll('.eyebtn').forEach(function(b){b.addEventListener('click',function(){var i=document.getElementById(b.getAttribute('data-for')),sh=i.type==='password';i.type=sh?'text':'password';b.textContent=sh?'Hide':'Show';b.setAttribute('aria-label',sh?'Hide password':'Show password');i.focus()})});
   var $=function(i){return document.getElementById(i)};
-  var NAMES={analyst:'Analyst Pro',literacy:'Computer Literacy'};
+  var NAMES={analyst:'Analyst Pro',literacy:'Computer Literacy',webdev:'Web Development',database:'Database Fundamentals',excelskills:'Excel Skills Assessment',proficiency:'Computer Proficiency'};
   var lastMsg='';
   $('f').addEventListener('submit',function(e){
     e.preventDefault();

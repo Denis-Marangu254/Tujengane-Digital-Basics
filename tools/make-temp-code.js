@@ -15,10 +15,10 @@ const { makeTempCode } = handlerLib._internals;
 
 const course = (process.argv[2] || '').toLowerCase();
 const hours = process.argv[3] === undefined ? 3 : Number(process.argv[3]);
-const COURSES = ['analyst', 'literacy'];
+const COURSES = ['analyst', 'literacy', 'webdev', 'database', 'excelskills', 'proficiency'];
 
 if (!COURSES.includes(course) || !(hours > 0 && hours <= 24)) {
-  console.error('Usage: node tools/make-temp-code.js <analyst|literacy> [hours 0.1 to 24]');
+  console.error('Usage: node tools/make-temp-code.js <analyst|literacy|webdev|database|excelskills|proficiency> [hours 0.1 to 24]');
   process.exit(1);
 }
 const secret = process.env.COURSE_COOKIE_SECRET;

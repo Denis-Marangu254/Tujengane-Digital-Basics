@@ -18,6 +18,10 @@ loadEnvFile(path.join(ROOT, '.env.local'));
 const API = {
   '/api/analyst': () => require('../api/analyst.js'),
   '/api/literacy': () => require('../api/literacy.js'),
+  '/api/webdev': () => require('../api/webdev.js'),
+  '/api/database': () => require('../api/database.js'),
+  '/api/excelskills': () => require('../api/excelskills.js'),
+  '/api/proficiency': () => require('../api/proficiency.js'),
   '/api/payment-proof': () => require('../api/payment-proof.js'),
 };
 

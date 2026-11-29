@@ -21,7 +21,7 @@ const MAX_CONTEXT = 6000;
 const TIMEOUT_MS = 12000;
 const MAX_OUT_TOKENS = 600;
 
-const COURSE_NAMES = { literacy: 'Tujengane Computer Literacy', analyst: 'Tujengane Analyst Pro' };
+const COURSE_NAMES = { literacy: 'Tujengane Computer Literacy', analyst: 'Tujengane Analyst Pro', webdev: 'Tujengane Web Development', database: 'Tujengane Database Fundamentals', excelskills: 'Tujengane Excel Skills Assessment', proficiency: 'Tujengane Computer Proficiency' };
 
 const PROVIDERS = {
   groq: { key: 'GROQ_API_KEY', url: 'https://api.groq.com/openai/v1/chat/completions', model: 'llama-3.3-70b-versatile', kind: 'openai', tier: 'free' },
