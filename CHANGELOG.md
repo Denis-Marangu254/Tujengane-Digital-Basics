@@ -1,3 +1,8 @@
+## Help in the footer, Help inside Focus, full-width Focus
+- Help now lives in the footer (beside the logo) so it never covers lesson items; top bar on phones.
+- In Focus mode Help sits between Previous and Next and its panel opens inside the focused slide.
+- Focus uses the full width (the 800px reading column limit is lifted); leaving Focus restores everything.
+
 ## Help clear of the footer, slogan back
 - Help now measures the footer and always sits above it (it was covering the footer logo on 768px-tall screens).
 - Moving slogan is back on every screen 1100px wide and up.

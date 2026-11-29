@@ -294,10 +294,10 @@
   function setFocus(on) {
     var t = focusTarget(); if (!t) return; focusOn = on; t.classList.toggle('tjh-focusing', on);
     try { if (on) { var r = (t.requestFullscreen || t.webkitRequestFullscreen); if (r) { var q = r.call(t); if (q && q.catch) q.catch(function () {}); } } else if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
-    paintFocus(); setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 150);
+    focusMoved(); paintFocus(); setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 150);
   }
   function toggleFs() { setFocus(!focusOn); }
-  function paintFs() { if (focusOn && !isFs()) { focusOn = false; var t = focusTarget(); if (t) t.classList.remove('tjh-focusing'); } paintFocus(); }
+  function paintFs() { if (focusOn && !isFs()) { focusOn = false; var t = focusTarget(); if (t) t.classList.remove('tjh-focusing'); focusMoved(); } paintFocus(); }
   var focusBtn = el('button', 'tjh-focusbtn'); focusBtn.type = 'button';
   function paintFocus() { focusBtn.innerHTML = ''; focusBtn.appendChild(icon(focusOn ? 'fas fa-compress' : 'fas fa-expand')); var l = focusOn ? 'Exit focus mode' : 'Focus on this slide: full screen, nothing else (press F; Esc to leave; arrow keys change slide)'; focusBtn.setAttribute('aria-label', l); focusBtn.title = l; }
   focusBtn.addEventListener('click', toggleFs); paintFocus();
@@ -320,21 +320,26 @@
   setInterval(function () { if (document.visibilityState === 'visible') mountInline(); }, 1500);
   setInterval(function () { if (document.visibilityState === 'visible') mountFocus(); }, 1000);
   document.addEventListener('fullscreenchange', paintFs); document.addEventListener('webkitfullscreenchange', paintFs);
-  document.addEventListener('keydown', function (e) { if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && focusTarget()) { var t = e.target, tg = t && t.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (t && t.isContentEditable)) return; toggleFs(); } });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && focusTarget()) { var t = e.target, tg = t && t.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (t && t.isContentEditable)) return; toggleFs(); } else if (e.key === 'Escape' && focusOn && panel.hidden) setFocus(false); });
 
   var dodgeT = 0;
   function sched() { clearTimeout(dodgeT); dodgeT = setTimeout(placeLauncher, 220); }
   /* Help lives bottom-left, docked at the foot of the lesson list on wide screens, and in the top bar on small ones. Never over content. */
   function mountInline() {
-    var wide = window.innerWidth >= 769, sb = wide && document.querySelector('.sidebar'), nl = document.querySelector('nav .nav-links'), par = nl && nl.parentNode;
-    var side = !!(sb && sb.getBoundingClientRect().width > 0), host = side ? sb : par, want = side ? 'side' : 'nav';
+    var host, want, before = null;
+    if (focusOn) { var nx = document.getElementById('nextBtn'); host = nx && nx.parentNode; want = 'focus'; before = nx; }
+    else {
+      var fl = window.innerWidth >= 769 && document.querySelector('footer .footer-logo'), nl = document.querySelector('nav .nav-links');
+      if (fl && fl.getBoundingClientRect().width > 0) { host = fl; want = 'foot'; } else { host = nl && nl.parentNode; want = 'nav'; before = host && host.firstChild; }
+    }
     if (!host) return false;
-    if (side) { var ft = document.querySelector('footer'), fr = ft && ft.getBoundingClientRect(), sr = sb.getBoundingClientRect(), off = fr && fr.height > 0 && sr.bottom > fr.top ? Math.ceil(sr.bottom - fr.top) + 10 : 10; launcher.style.setProperty('--tjh-dock-off', off + 'px'); }
     if (launcher.getAttribute('data-inl') === want && launcher.parentNode === host) return true;
-    if (side) { host.classList.add('tjh-hasdock'); host.append(launcher); } else host.insertBefore(launcher, host.firstChild);
-    launcher.classList.remove('tjh-inline', 'tjh-side'); launcher.classList.add(side ? 'tjh-side' : 'tjh-inline'); launcher.setAttribute('data-inl', want);
+    host.insertBefore(launcher, before);
+    launcher.classList.remove('tjh-inline', 'tjh-foot', 'tjh-infocus'); launcher.classList.add({ nav: 'tjh-inline', foot: 'tjh-foot', focus: 'tjh-infocus' }[want]); launcher.setAttribute('data-inl', want);
     ['left', 'top', 'right', 'bottom'].forEach(function (k) { launcher.style[k] = ''; }); return true;
   }
+  /* in focus mode only the slide area is on screen, so the Help button and its panel move in with it */
+  function focusMoved() { var t = focusTarget(); if (t && focusOn) t.appendChild(panel); else if (panel.parentNode !== document.body) document.body.appendChild(panel); mountInline(); }
   window.addEventListener('resize', function () { setTimeout(mountInline, 120); });
   function placeLauncher() {
     mountFocus(); if (mountInline()) return;

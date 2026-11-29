@@ -142,11 +142,6 @@ html { -webkit-tap-highlight-color: transparent; }
 .slogan-container { contain: layout paint; }
 #slide-container, .sidebar, .module-slides { -webkit-overflow-scrolling: touch; }
 
-/* Help docked at the bottom-left of the lesson list */
-.tjh-hasdock { display: flex !important; flex-direction: column; }
-.tjh-hasdock > * { flex-shrink: 0; }
-.tjh-launcher.tjh-side { position: sticky; bottom: var(--tjh-dock-off, 0px); margin: auto 0 0; align-self: stretch; justify-content: center; min-height: 42px; padding: 0 14px; font-size: .9rem; box-shadow: 0 -10px 14px -4px rgba(62,136,101,.95), 0 3px 10px rgba(0,0,0,.25); background: linear-gradient(135deg, #256d4f, #1b5a40); border: 1px solid rgba(255,255,255,.35); }
-.tjh-launcher.tjh-side:hover { background: #facc15; color: #1f2937; }
 /* Focus mode: the slide uses the whole screen and scrolls inside; Previous / Next sit in a clean bar underneath */
 html body .tjh-focusing { position: fixed; inset: 0; z-index: 9990; width: 100%; max-width: none !important; height: 100vh; height: 100dvh; margin: 0 !important; padding: 10px; box-sizing: border-box; background: #eef5f1; display: flex !important; flex-direction: column; gap: 8px; overflow: hidden; }
 html body .tjh-focusing .slide-number-display { flex: 0 0 auto; margin: 0 !important; }
@@ -165,3 +160,12 @@ nav .container { gap: .75rem; }
 nav .font-bold.text-xl { white-space: nowrap; }
 @media (max-width: 900px) { nav .font-bold.text-xl { font-size: .9rem !important; } nav .nav-links a.nav-link { padding: .3rem .6rem !important; font-size: .74rem !important; } }
 @media (max-width: 1099px) { nav .slogan-container { display: none !important; } }
+
+/* Help lives in the footer (left of the social icons), or between Previous and Next in focus mode: never over content */
+.tjh-launcher.tjh-foot, .tjh-launcher.tjh-infocus { position: static !important; transform: none; min-height: 38px; padding: 0 16px; font-size: .85rem; box-shadow: none; flex: 0 0 auto; margin: 0 0 0 12px; }
+.tjh-launcher.tjh-infocus { margin: 0 auto; }
+.tjh-launcher.tjh-foot:hover, .tjh-launcher.tjh-infocus:hover { background: #facc15; color: #1f2937; }
+/* Focus mode: the slide uses the full width */
+html body .tjh-focusing .slide-container-wrapper { max-width: none !important; }
+html body .tjh-focusing #slide-container { max-width: none !important; }
+html body .tjh-focusing .slide-number-display { max-width: 100% !important; width: auto; }
