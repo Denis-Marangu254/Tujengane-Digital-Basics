@@ -326,11 +326,17 @@
   var fsFloat = { hidden: true, style: {}, matches: function () { return false; } }; /* kept only so older layout code below stays valid */
   var dodgeT = 0;
   function sched() { clearTimeout(dodgeT); dodgeT = setTimeout(placeLauncher, 220); }
+  /* Help lives bottom-left, docked at the foot of the lesson list on wide screens, and in the top bar on small ones. Never over content. */
   function mountInline() {
-    if (launcher.getAttribute('data-inl')) return true;
-    var nl = document.querySelector('nav .nav-links'), par = nl && nl.parentNode; if (!par) return false;
-    par.insertBefore(launcher, par.firstChild); launcher.classList.add('tjh-inline'); launcher.setAttribute('data-inl', '1'); ['left', 'top', 'right', 'bottom'].forEach(function (k) { launcher.style[k] = ''; }); return true;
+    var wide = window.innerWidth >= 769, sb = wide && document.querySelector('.sidebar'), nl = document.querySelector('nav .nav-links'), par = nl && nl.parentNode;
+    var side = !!(sb && sb.getBoundingClientRect().width > 0), host = side ? sb : par, want = side ? 'side' : 'nav';
+    if (!host) return false;
+    if (launcher.getAttribute('data-inl') === want && launcher.parentNode === host) return true;
+    if (side) { host.classList.add('tjh-hasdock'); host.append(launcher); } else host.insertBefore(launcher, host.firstChild);
+    launcher.classList.remove('tjh-inline', 'tjh-side'); launcher.classList.add(side ? 'tjh-side' : 'tjh-inline'); launcher.setAttribute('data-inl', want);
+    ['left', 'top', 'right', 'bottom'].forEach(function (k) { launcher.style[k] = ''; }); return true;
   }
+  window.addEventListener('resize', function () { setTimeout(mountInline, 120); });
   function placeLauncher() {
     mountFocus(); if (mountInline()) return;
     if (!document.body.contains(launcher) || !panel.hidden) return;
@@ -348,7 +354,7 @@
       var hit = false; for (i = 0; i < rects.length; i++) { var q0 = rects[i]; if (Math.min(cx + lw + gap, q0.right) - Math.max(cx - gap, q0.left) > 0 && Math.min(cy + lh + gap, q0.bottom) - Math.max(cy - gap, q0.top) > 0) { hit = true; break; } }
       if (!hit) return;
     }
-    var xs = [W - lw - pad, pad], ys = [0.55, 0.4, 0.7, 0.25, 0.85, 0.12, 0.93], cand = [];
+    var xs = [pad, W - lw - pad], ys = [0.93, 0.85, 0.7, 0.55, 0.4, 0.25, 0.12], cand = [];
     xs.forEach(function (x) { ys.forEach(function (f) { cand.push([x, Math.max(pad, Math.min(H - lh - pad, Math.round(H * f - lh / 2)))]); }); });
     var best = null, bestA = Infinity;
     for (i = 0; i < cand.length; i++) {

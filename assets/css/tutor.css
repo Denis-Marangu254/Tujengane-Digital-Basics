@@ -138,19 +138,6 @@ html { -webkit-tap-highlight-color: transparent; }
 .tjh-focusbtn { position: fixed; left: 0; top: 0; z-index: 9995; width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid #c4d3ca; background: rgba(255,255,255,.95); color: #256d4f; box-shadow: 0 2px 8px rgba(0,0,0,.18); cursor: pointer; }
 .tjh-focusbtn:hover { background: #256d4f; color: #fff; }
 .tjh-focusbtn:focus-visible { outline: 3px solid #f5c518; outline-offset: 2px; }
-.tjh-focusing { background: #eef5f1; overflow: auto; box-sizing: border-box; padding: 12px; max-width: none !important; width: 100%; }
-.tjh-focusing:fullscreen { height: 100vh; display: flex; flex-direction: column; }
-.tjh-focusing:-webkit-full-screen { height: 100vh; display: flex; flex-direction: column; }
-.tjh-focusing .slide-container-wrapper { flex: 1 1 auto; min-height: 0; }
-html.tjh-focus-page .tjh-focusing:not(:fullscreen) { position: fixed; inset: 0; z-index: 9990; height: 100vh; display: flex; flex-direction: column; }
-.tjh-focusing .slide-container-wrapper { display: flex !important; flex-direction: column; height: auto !important; max-height: none !important; flex: 1 1 auto; min-height: 0; }
-.tjh-focusing #slide-container { flex: 1 1 auto; min-height: 0 !important; height: auto !important; max-height: none !important; overflow-y: auto; }
-.tjh-focusing .navigation { flex: 0 0 auto; position: static !important; margin-top: 8px; }
-.tjh-focusing .tjh-focusbtn { white-space: nowrap; }
-.tjh-focusing .slide-container-wrapper { height: calc(100vh - 92px) !important; height: calc(100dvh - 92px) !important; min-height: 0 !important; flex: none !important; overflow: hidden; }
-.tjh-focusing #slide-container { overflow-y: auto !important; }
-html body .tjh-focusing #slide-container { flex: 1 1 0 !important; height: 0 !important; min-height: 0 !important; overflow-y: auto !important; }
-html body .tjh-focusing .navigation { flex: 0 0 auto !important; }
 
 /* Smooth scrolling: no live blur, vertical touch scrolling handled by the compositor, marquee on its own layer */
 *, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
@@ -158,4 +145,17 @@ html body .tjh-focusing .navigation { flex: 0 0 auto !important; }
 .slogan-marquee-track { will-change: transform; }
 .slogan-container { contain: layout paint; }
 #slide-container, .sidebar, .module-slides { -webkit-overflow-scrolling: touch; }
-@media (prefers-reduced-motion: reduce) { .slogan-marquee-track { animation: none !important; } }
+
+/* Help docked at the bottom-left of the lesson list */
+.tjh-hasdock { display: flex !important; flex-direction: column; }
+.tjh-hasdock > * { flex-shrink: 0; }
+.tjh-launcher.tjh-side { position: sticky; bottom: 0; margin: auto 0 0; align-self: stretch; justify-content: center; min-height: 42px; padding: 0 14px; font-size: .9rem; box-shadow: 0 -10px 14px -4px rgba(62,136,101,.95), 0 3px 10px rgba(0,0,0,.25); background: linear-gradient(135deg, #256d4f, #1b5a40); border: 1px solid rgba(255,255,255,.35); }
+.tjh-launcher.tjh-side:hover { background: #facc15; color: #1f2937; }
+/* Focus mode: the slide uses the whole screen and scrolls inside; Previous / Next sit in a clean bar underneath */
+html body .tjh-focusing { position: fixed; inset: 0; z-index: 9990; width: 100%; max-width: none !important; height: 100vh; height: 100dvh; margin: 0 !important; padding: 10px; box-sizing: border-box; background: #eef5f1; display: flex !important; flex-direction: column; gap: 8px; overflow: hidden; }
+html body .tjh-focusing .slide-number-display { flex: 0 0 auto; margin: 0 !important; }
+html body .tjh-focusing .slide-container-wrapper { flex: 1 1 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important; display: flex !important; flex-direction: column !important; overflow: hidden !important; margin: 0 !important; width: 100% !important; }
+html body .tjh-focusing #slide-container { flex: 1 1 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important; width: 100% !important; overflow-y: auto !important; overflow-x: hidden; }
+html body .tjh-focusing .navigation { flex: 0 0 auto !important; position: static !important; transform: none !important; inset: auto !important; width: 100% !important; height: auto !important; flex-direction: row !important; justify-content: space-between !important; align-items: center; gap: 12px; padding: 8px 0 0 !important; margin: 0 !important; background: transparent !important; }
+html body .tjh-focusing .navigation .nav-btn { width: auto !important; min-width: 120px; height: 44px !important; min-height: 44px; flex: 0 0 auto !important; margin: 0 !important; }
+@media (max-width: 480px) { html body .tjh-focusing .navigation .nav-btn { min-width: 0; flex: 1 1 0 !important; } }

@@ -1,3 +1,8 @@
+## Focus layout, Help bottom-left, marquee
+- Focus mode: the slide uses the whole screen and scrolls inside it; Previous / Next sit in a clean bar underneath, on every screen size.
+- Help is docked at the bottom-left, at the foot of the lesson list (top bar on phones). It never covers lesson content.
+- Header slogan moves again (a reduced-motion rule I added had frozen it).
+
 ## Scrolling made smooth
 - Root cause: lesson pages registered non-passive touchmove/touchend listeners, which make every touch scroll wait for JavaScript. They are now passive (swipe to change slide still works; vertical-only touch via CSS).
 - No live blur anywhere, marquee on its own layer, fewer background timers.
