@@ -24,8 +24,8 @@ const MAX_OUT_TOKENS = 600;
 const COURSE_NAMES = { literacy: 'Tujengane Computer Literacy', analyst: 'Tujengane Analyst Pro', webdev: 'Tujengane Web Development', database: 'Tujengane Database Fundamentals', excelskills: 'Tujengane Excel Skills Assessment', proficiency: 'Tujengane Computer Proficiency' };
 
 const PROVIDERS = {
-  groq: { key: 'GROQ_API_KEY', url: 'https://api.groq.com/openai/v1/chat/completions', model: 'llama-3.3-70b-versatile', kind: 'openai', tier: 'free' },
-  gemini: { key: 'GEMINI_API_KEY', url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', model: 'gemini-flash-latest', kind: 'openai', tier: 'free' },
+  groq: { key: 'GROQ_API_KEY', url: 'https://api.groq.com/openai/v1/chat/completions', model: 'llama-3.3-70b-versatile', alts: ['openai/gpt-oss-20b', 'llama-3.1-8b-instant'], kind: 'openai', tier: 'free' },
+  gemini: { key: 'GEMINI_API_KEY', url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', model: 'gemini-flash-latest', alts: ['gemini-flash-lite-latest', 'gemini-2.5-flash'], kind: 'openai', tier: 'free' },
   openrouter: { key: 'OPENROUTER_API_KEY', url: 'https://openrouter.ai/api/v1/chat/completions', model: 'meta-llama/llama-3.3-70b-instruct:free', kind: 'openai', tier: 'free' },
   anthropic: { key: 'ANTHROPIC_API_KEY', url: 'https://api.anthropic.com/v1/messages', model: 'claude-haiku-5-5', kind: 'anthropic', tier: 'paid' },
   openai: { key: 'OPENAI_API_KEY', url: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini', kind: 'openai', tier: 'paid' },
@@ -101,14 +101,48 @@ async function callProvider(p, system, messages, signal) {
     const j = await r.json();
     return (j.content || []).map((b) => b.text || '').join('').trim();
   }
-  const r = await fetch(p.url, {
-    method: 'POST', signal,
-    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + p.apiKey },
-    body: JSON.stringify({ model: p.model, max_tokens: MAX_OUT_TOKENS, temperature: 0.3, messages: [{ role: 'system', content: system }].concat(messages) }),
-  });
-  if (!r.ok) throw new Error(p.name + ' ' + r.status + ' ' + (typeof r.text === 'function' ? await r.text().catch(() => '') : '').slice(0, 160));
-  const j = await r.json();
-  return String(j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content || '').trim();
+  /* OpenAI-style providers: self-healing. A retired model name (404/400) is replaced from the provider's own model list,
+     and a busy service (429/5xx) is retried once, then tried on a lighter model. The working model is remembered. */
+  const key = p.name + '|' + p.url, tried = new Set();
+  const post = async (model) => {
+    const r = await fetch(p.url, {
+      method: 'POST', signal,
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + p.apiKey },
+      body: JSON.stringify({ model, max_tokens: MAX_OUT_TOKENS, temperature: 0.3, messages: [{ role: 'system', content: system }].concat(messages) }),
+    });
+    if (!r.ok) { const e = new Error(p.name + ' ' + r.status + ' ' + (typeof r.text === 'function' ? await r.text().catch(() => '') : '').slice(0, 160)); e.status = r.status; throw e; }
+    const j = await r.json();
+    return String(j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content || '').trim();
+  };
+  const attempt = async (model) => { tried.add(model); try { const t = await post(model); if (t) healed.set(key, model); return t; } catch (e) { if ((e.status === 429 || e.status >= 500) && !signal.aborted) { await new Promise((ok) => setTimeout(ok, 700)); const t = await post(model); if (t) healed.set(key, model); return t; } throw e; } };
+  let first = healed.get(key) || p.model, lastErr;
+  const queue = [first].concat(p.alts || []);
+  let listed = false;
+  while (queue.length) {
+    const m = queue.shift(); if (tried.has(m)) continue;
+    try { return await attempt(m); } catch (e) {
+      lastErr = e;
+      if (signal.aborted) throw e;
+      if ((e.status === 404 || e.status === 400) && !queue.length && !listed) { listed = true; (await listModels(p, signal)).forEach((x) => { if (!tried.has(x)) queue.push(x); }); }
+      else if (e.status === 401 || e.status === 403) throw e;
+    }
+  }
+  throw lastErr || new Error(p.name + ' 500');
+}
+
+const healed = new Map();
+const MODEL_BAD = /whisper|tts|guard|embed|moderation|orpheus|playai|image|vision-preview|audio|realtime|transcribe|dall|sora|rerank/i;
+const MODEL_PREF = [/llama-3\.3-70b/, /gpt-oss-120b/, /gpt-oss-20b/, /llama-3\.1-70b/, /llama-?4/, /qwen/, /llama-3\.1-8b/, /flash-latest/, /flash/, /llama/, /gpt-4o-mini/, /./];
+async function listModels(p, signal) {
+  try {
+    const r = await fetch(String(p.url).replace(/\/chat\/completions\/?$/, '/models'), { headers: { authorization: 'Bearer ' + p.apiKey }, signal });
+    if (!r.ok) return [];
+    const j = await r.json();
+    const ids = (j.data || j.models || []).map((m) => String(m.id || m.name || '').replace(/^models\//, '')).filter((id) => id && !MODEL_BAD.test(id));
+    const out = [];
+    MODEL_PREF.forEach((re) => ids.filter((id) => re.test(id)).forEach((id) => { if (!out.includes(id)) out.push(id); }));
+    return out.slice(0, 4);
+  } catch (e) { return []; }
 }
 
 function allow(id, now, env) {

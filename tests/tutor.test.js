@@ -138,3 +138,19 @@ test('when the AI provider fails, the answer carries a short code the panel can 
   const none = await ask(null);
   assert.equal((await none.json()).code, 'no_key');
 });
+
+test('a retired model name heals itself from the provider model list', async () => {
+  process.env.GROQ_API_KEY = 'k'; delete process.env.GEMINI_API_KEY; process.env.TUTOR_MODEL_GROQ = 'gone-model';
+  const sent = [];
+  global.fetch = async (url, init) => {
+    if (String(url).startsWith(base)) return realFetch(url, init);
+    if (String(url).endsWith('/models')) return { ok: true, status: 200, json: async () => ({ data: [{ id: 'whisper-large' }, { id: 'llama-3.3-70b-versatile' }] }) };
+    const m = JSON.parse(init.body).model; sent.push(m);
+    return m === 'llama-3.3-70b-versatile' ? ok('Healed answer') : { ok: false, status: 404, text: async () => 'model_not_found', json: async () => ({}) };
+  };
+  const cookie = await login();
+  const r = await ask(cookie); const j = await r.json();
+  delete process.env.TUTOR_MODEL_GROQ; delete process.env.GROQ_API_KEY;
+  assert.equal(j.answer, 'Healed answer');
+  assert.ok(sent.includes('llama-3.3-70b-versatile'));
+});

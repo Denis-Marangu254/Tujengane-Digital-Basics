@@ -1,3 +1,8 @@
+## Help in the top bar, Focus mode, AI self-heal
+- Help is now a button in the top navigation bar (beside the menu on phones). It no longer floats over the lesson.
+- The floating full-screen button is replaced by a Focus button between Previous and Next. Focus expands only the slide area (lesson, labs, Previous/Next); press F or Exit focus to return.
+- AI tutor: a retired or unknown model name (Groq 404) is replaced automatically from the provider's own model list and remembered; busy services (429/5xx, e.g. Gemini 503) are retried once and then tried on a lighter model.
+
 ## Four new password-gated courses + celebration
 - Computer Proficiency, Excel Skills, Web Development and Database Fundamentals are live (replacing "Coming soon"), each with its own password, server-side gate, quizzes, worked examples, case studies and hands-on labs (new web-page and files labs).
 - Set on Vercel: COURSE_PASSWORD_PROFICIENCY, COURSE_PASSWORD_EXCELSKILLS, COURSE_PASSWORD_WEBDEV, COURSE_PASSWORD_DATABASE, then redeploy. Temp codes work via playground/temp-access.

@@ -21,7 +21,7 @@
   var panel = el('div', 'tjh-panel'); panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Tujengane help');
   var head = el('div', 'tjh-head'); var titleBox = el('div', 'tjh-title'); titleBox.appendChild(el('strong', '', 'Tujengane Help')); var ctxLine = el('small', 'tjh-ctx'); titleBox.appendChild(ctxLine); head.appendChild(titleBox);
   var fsBtn = el('button', 'tjh-hbtn'); fsBtn.type = 'button'; var splitBtn = el('button', 'tjh-hbtn'); splitBtn.type = 'button'; var dockBtn = el('button', 'tjh-hbtn tjh-dockbtn'); dockBtn.type = 'button';
-  var close = el('button', 'tjh-hbtn tjh-x', '\u00D7'); close.type = 'button'; close.setAttribute('aria-label', 'Close help'); head.appendChild(fsBtn); head.appendChild(splitBtn); head.appendChild(dockBtn); head.appendChild(close);
+  var close = el('button', 'tjh-hbtn tjh-x', '\u00D7'); close.type = 'button'; close.setAttribute('aria-label', 'Close help'); head.appendChild(splitBtn); head.appendChild(dockBtn); head.appendChild(close);
   var tabs = el('div', 'tjh-tabs'); tabs.setAttribute('role', 'tablist');
   var canTry = !!(course || window.TJLabs || !document.querySelector('meta[http-equiv="Content-Security-Policy"]'));
   var tabNames = canTry ? [['ai', 'Ask'], ['try', 'Practice'], ['rev', 'Review'], ['more', 'More']] : [['ai', 'Ask'], ['rev', 'Review'], ['more', 'More']], tabBtn = {}, pane = {};
@@ -152,7 +152,6 @@
   if (!/^\/playground/.test(location.pathname)) more.appendChild(linkBtn('Practice Playground (Python, SQL, Cyber Lab)', 'fas fa-flask', '/playground/', true));
   if (document.getElementById('mobile-nav-dropdown')) {
     more.appendChild(el('h3', '', 'Menu'));
-    if (fsOK) { fsAct = actBtn('Full screen', 'fas fa-expand', toggleFs); more.appendChild(fsAct); }
     more.appendChild(actBtn('Open the navigation menu', 'fas fa-bars', function () { panel.hidden = true; launcher.setAttribute('aria-expanded', 'false'); paintDock(); var d = document.getElementById('mobile-nav-dropdown'); if (d) d.classList.add('active'); }));
   }
   more.appendChild(el('h3', '', 'Contact your trainer'));
@@ -289,26 +288,38 @@
   tabs.addEventListener('click', function () { setPref('tab', cur); });
   /* ---- full screen (whole page, so the lesson, the panel and the labs all stay together) ---- */
   function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
-  function toggleFs() { try { if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { var r = (fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen).call(fsRoot); if (r && r.catch) r.catch(function () {}); } } catch (e) {} }
-  function paintFsLabel() { fsBtn.hidden = !fsOK; fsBtn.textContent = 'Full screen'; fsBtn.setAttribute('aria-label', 'Show the page in full screen'); }
-  function paintFs() { fsBtn.hidden = !fsOK; fsBtn.textContent = isFs() ? 'Exit full' : 'Full screen'; fsBtn.setAttribute('aria-label', isFs() ? 'Exit full screen' : 'Show the page in full screen'); if (fsAct) fsAct.firstChild.lastChild.textContent = '  ' + (isFs() ? 'Exit full screen' : 'Full screen'); setTimeout(function () { applySize(); sched(); }, 150); }
-  fsBtn.addEventListener('click', toggleFs); paintFsLabel();
+  /* ---- Focus mode: only the slide area (lesson, labs, Previous / Next) fills the screen ---- */
+  function focusTarget() { var sc = document.getElementById('slide-container'); return sc ? (sc.closest('.max-w-5xl') || sc.closest('.main-content') || sc.parentNode) : null; }
+  var focusOn = false;
+  function isFocus() { return focusOn; }
+  function setFocus(on) {
+    var t = focusTarget(); if (!t) return; focusOn = on; t.classList.toggle('tjh-focusing', on); document.documentElement.classList.toggle('tjh-focus-page', on);
+    try { if (on) { var r = (t.requestFullscreen || t.webkitRequestFullscreen); if (r) { var q = r.call(t); if (q && q.catch) q.catch(function () {}); } } else if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
+    paintFocus(); setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 150);
+  }
+  function toggleFs() { setFocus(!focusOn); }
+  function paintFs() { if (focusOn && !isFs() && !focusPseudo) { focusOn = false; var t = focusTarget(); if (t) t.classList.remove('tjh-focusing'); document.documentElement.classList.remove('tjh-focus-page'); } paintFocus(); }
+  var focusPseudo = !fsOK;
+  var focusBtn = el('button', 'tjh-focusbtn nav-btn'); focusBtn.type = 'button';
+  function paintFocus() { focusBtn.innerHTML = ''; focusBtn.appendChild(icon(focusOn ? 'fas fa-compress' : 'fas fa-expand')); focusBtn.appendChild(document.createTextNode(focusOn ? ' Exit focus' : ' Focus')); var l = focusOn ? 'Exit focus mode' : 'Focus on this slide (press F)'; focusBtn.setAttribute('aria-label', l); focusBtn.title = l; }
+  focusBtn.addEventListener('click', toggleFs); paintFocus();
+  function mountFocus() { var nx = document.getElementById('nextBtn'); if (!nx || !nx.parentNode || focusBtn.parentNode === nx.parentNode) return !!focusBtn.parentNode; nx.parentNode.insertBefore(focusBtn, nx); return true; }
   document.addEventListener('fullscreenchange', paintFs); document.addEventListener('webkitfullscreenchange', paintFs);
-  document.addEventListener('keydown', function (e) { if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && fsOK) { var t = e.target, tg = t && t.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (t && t.isContentEditable)) return; toggleFs(); } });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && focusTarget()) { var t = e.target, tg = t && t.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (t && t.isContentEditable)) return; toggleFs(); } });
 
-  /* ---- the Help button steps aside: it never sits on top of Next, Previous or any other button, on any screen ---- */
-  var fsFloat = el('button', 'tjh-fsfloat'); fsFloat.type = 'button'; fsFloat.appendChild(icon('fas fa-expand')); fsFloat.hidden = !fsOK;
-  function paintFloat() { fsFloat.firstChild.className = isFs() ? 'fas fa-compress' : 'fas fa-expand'; var l = isFs() ? 'Exit full screen' : 'Full screen'; fsFloat.setAttribute('aria-label', l); fsFloat.title = l + ' (press F)'; }
-  fsFloat.addEventListener('click', toggleFs); paintFloat();
-  document.addEventListener('fullscreenchange', paintFloat); document.addEventListener('webkitfullscreenchange', paintFloat);
+  var fsFloat = { hidden: true, style: {}, matches: function () { return false; } }; /* kept only so older layout code below stays valid */
   var dodgeT = 0;
   function sched() { clearTimeout(dodgeT); dodgeT = setTimeout(placeLauncher, 220); }
+  function mountInline() {
+    if (launcher.getAttribute('data-inl')) return true;
+    var nl = document.querySelector('nav .nav-links'), par = nl && nl.parentNode; if (!par) return false;
+    par.insertBefore(launcher, par.firstChild); launcher.classList.add('tjh-inline'); launcher.setAttribute('data-inl', '1'); ['left', 'top', 'right', 'bottom'].forEach(function (k) { launcher.style[k] = ''; }); return true;
+  }
   function placeLauncher() {
-    fsFloat.hidden = !fsOK || !panel.hidden;
+    mountFocus(); if (mountInline()) return;
     if (!document.body.contains(launcher) || !panel.hidden) return;
-    if (!document.body.contains(fsFloat)) document.body.appendChild(fsFloat);
     if (launcher.matches(':hover') || document.activeElement === launcher || fsFloat.matches(':hover')) return;
-    var W = window.innerWidth, H = window.innerHeight, lw = launcher.offsetWidth || 48, lh0 = launcher.offsetHeight || 48, lh = lh0 + 48, pad = 10, gap = 8;
+    var W = window.innerWidth, H = window.innerHeight, lw = launcher.offsetWidth || 48, lh0 = launcher.offsetHeight || 48, lh = lh0, pad = 10, gap = 8;
     var els = document.querySelectorAll('button, a[href], input, select, textarea, summary, [role="button"], [onclick]'), rects = [], i, e, r, cs;
     for (i = 0; i < els.length; i++) {
       e = els[i]; if (e === launcher || e === fsFloat || panel.contains(e)) continue;
@@ -316,7 +327,7 @@
       cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none' || cs.pointerEvents === 'none') continue;
       rects.push(r);
     }
-    var cx = parseFloat(launcher.style.left), cy = parseFloat(fsFloat.style.top);
+    var cx = parseFloat(launcher.style.left), cy = parseFloat(launcher.style.top);
     if (!isNaN(cx) && !isNaN(cy) && cx >= 0 && cy >= 0 && cx + lw <= W && cy + lh <= H) { // already placed: stay put unless something is now underneath
       var hit = false; for (i = 0; i < rects.length; i++) { var q0 = rects[i]; if (Math.min(cx + lw + gap, q0.right) - Math.max(cx - gap, q0.left) > 0 && Math.min(cy + lh + gap, q0.bottom) - Math.max(cy - gap, q0.top) > 0) { hit = true; break; } }
       if (!hit) return;
@@ -329,7 +340,7 @@
       rects.forEach(function (q) { var ox = Math.min(c[0] + lw + gap, q.right) - Math.max(c[0] - gap, q.left), oy = Math.min(c[1] + lh + gap, q.bottom) - Math.max(c[1] - gap, q.top); if (ox > 0 && oy > 0) a += ox * oy; });
       if (a < bestA) { bestA = a; best = c; } if (a === 0) break;
     }
-    if (best) { launcher.style.right = 'auto'; launcher.style.bottom = 'auto'; launcher.style.left = best[0] + 'px'; launcher.style.top = (best[1] + 48) + 'px'; fsFloat.style.left = (best[0] + Math.round((lw - 40) / 2)) + 'px'; fsFloat.style.top = best[1] + 'px'; }
+    if (best) { launcher.style.right = 'auto'; launcher.style.bottom = 'auto'; launcher.style.left = best[0] + 'px'; launcher.style.top = best[1] + 'px'; }
   }
   window.addEventListener('resize', sched); window.addEventListener('orientationchange', sched);
   document.addEventListener('scroll', sched, true); document.addEventListener('click', function () { setTimeout(sched, 350); }, true); document.addEventListener('keyup', sched, true);
@@ -395,7 +406,7 @@
   function boot() {
     if (document.querySelector('.tjh-launcher')) return;
     document.body.classList.add('tjh');
-    document.body.appendChild(launcher); document.body.appendChild(panel);
+    document.body.appendChild(launcher); document.body.appendChild(panel); mountInline(); mountFocus();
     renderRev();
     if (!course) return;
     var sc = document.getElementById('slide-container') || document.getElementById('slideContainer');
