@@ -1,3 +1,6 @@
+## Decongested header
+- Smaller, evenly spaced nav links; title never wraps; the moving slogan shows only on screens 1500px or wider, where it has room.
+
 ## Focus layout, Help bottom-left, marquee
 - Focus mode: the slide uses the whole screen and scrolls inside it; Previous / Next sit in a clean bar underneath, on every screen size.
 - Help is docked at the bottom-left, at the foot of the lesson list (top bar on phones). It never covers lesson content.
