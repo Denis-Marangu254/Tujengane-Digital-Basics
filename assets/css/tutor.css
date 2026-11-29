@@ -135,7 +135,9 @@ html { -webkit-tap-highlight-color: transparent; }
 .tjh-launcher.tjh-inline:hover { background: #facc15; color: #1f2937; }
 @media (max-width: 768px) { .tjh-launcher.tjh-inline { width: 40px; min-height: 40px; padding: 0; } }
 /* Focus button between Previous and Next; focus mode fills the screen with the slide area only */
-.tjh-focusbtn { display: inline-flex; align-items: center; gap: 6px; }
+.tjh-focusbtn { position: fixed; left: 0; top: 0; z-index: 9995; width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid #c4d3ca; background: rgba(255,255,255,.95); color: #256d4f; box-shadow: 0 2px 8px rgba(0,0,0,.18); cursor: pointer; }
+.tjh-focusbtn:hover { background: #256d4f; color: #fff; }
+.tjh-focusbtn:focus-visible { outline: 3px solid #f5c518; outline-offset: 2px; }
 .tjh-focusing { background: #eef5f1; overflow: auto; box-sizing: border-box; padding: 12px; max-width: none !important; width: 100%; }
 .tjh-focusing:fullscreen { height: 100vh; display: flex; flex-direction: column; }
 .tjh-focusing:-webkit-full-screen { height: 100vh; display: flex; flex-direction: column; }

@@ -1,6 +1,6 @@
 ## Help in the top bar, Focus mode, AI self-heal
 - Help is now a button in the top navigation bar (beside the menu on phones). It no longer floats over the lesson.
-- The floating full-screen button is replaced by a Focus button between Previous and Next. Focus expands only the slide area (lesson, labs, Previous/Next); press F or Exit focus to return.
+- The floating full-screen button is replaced by a Focus button inside the slide, bottom-right corner. Focus expands only the slide area (lesson, labs, Previous/Next); press F or Exit focus to return.
 - AI tutor: a retired or unknown model name (Groq 404) is replaced automatically from the provider's own model list and remembered; busy services (429/5xx, e.g. Gemini 503) are retried once and then tried on a lighter model.
 
 ## Four new password-gated courses + celebration
