@@ -1,0 +1,10 @@
+# Local/dev-only files: keep them out of the public deployment (the site never links to them).
+tests/
+tools/
+README.md
+CHANGELOG.md
+Make-Temp-Code.bat
+Run-Tujengane-Local.bat
+.env.example
+tailwind.config.js
+node_modules/
