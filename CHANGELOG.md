@@ -1,3 +1,6 @@
+## Focus mode + Help panel no longer overlap
+- When the Help panel is open in Focus mode, the slide now makes room for it (beside it on wide screens, above it on phones/tablets) instead of sitting underneath.
+
 ## Prices updated (nearest 10, then +9.99)
 - Course prices: 5 USD -> 19.99 (2600 KES) per module, 50 USD -> 59.99 (7800 KES) full package; DericBI Instructor 1,000 -> 1,009.99 USD for life, 100 -> 109.99 USD per month. Pay buttons, page text, structured data, WhatsApp text and tests all updated.
 

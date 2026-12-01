@@ -143,7 +143,7 @@ html { -webkit-tap-highlight-color: transparent; }
 #slide-container, .sidebar, .module-slides { -webkit-overflow-scrolling: touch; }
 
 /* Focus mode: the slide uses the whole screen and scrolls inside; Previous / Next sit in a clean bar underneath */
-html body .tjh-focusing { position: fixed; inset: 0; z-index: 9990; width: 100%; max-width: none !important; height: 100vh; height: 100dvh; margin: 0 !important; padding: 10px; box-sizing: border-box; background: #eef5f1; display: flex !important; flex-direction: column; gap: 8px; overflow: hidden; }
+html body .tjh-focusing { position: fixed; inset: 0; z-index: 9990; width: 100%; max-width: none !important; height: 100vh; height: 100dvh; margin: 0 !important; padding: 10px !important; box-sizing: border-box; background: #eef5f1; display: flex !important; flex-direction: column; gap: 8px; overflow: hidden; }
 html body .tjh-focusing .slide-number-display { flex: 0 0 auto; margin: 0 !important; }
 html body .tjh-focusing .slide-container-wrapper { flex: 1 1 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important; display: flex !important; flex-direction: column !important; overflow: hidden !important; margin: 0 !important; width: 100% !important; }
 html body .tjh-focusing #slide-container { flex: 1 1 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important; width: 100% !important; overflow-y: auto !important; overflow-x: hidden; }
@@ -169,3 +169,7 @@ nav .font-bold.text-xl { white-space: nowrap; }
 html body .tjh-focusing .slide-container-wrapper { max-width: none !important; }
 html body .tjh-focusing #slide-container { max-width: none !important; }
 html body .tjh-focusing .slide-number-display { max-width: 100% !important; width: auto; }
+
+/* Focus mode + docked Help: the slide makes room for the panel instead of sitting under it */
+html body.tjh-docked-open .tjh-focusing { padding-right: calc(var(--tjh-w, 440px) + 10px) !important; }
+@media (max-width: 999px) { html body.tjh-docked-open .tjh-focusing { padding-right: 10px !important; padding-bottom: calc(var(--tjh-h, 58vh) + 10px) !important; } }
