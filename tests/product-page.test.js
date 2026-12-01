@@ -63,13 +63,13 @@ test('header nav on the product page links to all sibling pages', () => {
   for (const target of ['databasics.html', 'computerbasicss.html', 'analystpro.html', 'computerliteracy.html']) assert.ok(html.includes(target), target);
 });
 
-test('the 1,000 USD price is stated consistently (page, FAQ, structured data, WhatsApp text, home)', () => {
-  assert.match(html, /"price": "1000", "priceCurrency": "USD"/);
-  assert.match(html, /class="ix-price"><strong>1,000 USD<\/strong>/);
+test('the 1,009.99 USD price is stated consistently (page, FAQ, structured data, WhatsApp text, home)', () => {
+  assert.match(html, /"price": "1009.99", "priceCurrency": "USD"/);
+  assert.match(html, /class="ix-price"><strong>1,009.99 USD<\/strong>/);
   assert.match(html, /How much does it cost and how do I pay\?/);
-  assert.ok((html.match(/1%2C000%20USD/g) || []).length >= 2, 'WhatsApp message should mention the price');
+  assert.ok((html.match(/1%2C009.99%20USD/g) || []).length >= 2, 'WhatsApp message should mention the price');
   assert.doesNotMatch(html, /today's price/i, 'old "ask for the price" wording should be gone');
-  assert.match(home, /class="app-banner-price"><strong>1,000 USD<\/strong>/);
+  assert.match(home, /class="app-banner-price"><strong>1,009.99 USD<\/strong>/);
 });
 
 test('the page teaches the activation-code flow and nothing from the old key system', () => {
@@ -91,6 +91,6 @@ test('the checklist storage key was bumped when the steps changed', () => {
 test('licence payment goes to the single renewal page on the main site, and both plans are stated', () => {
   assert.match(html, /href="https:\/\/dericbi\.vercel\.app\/renew\.html\?app=instructor"/);
   assert.equal((html.match(/renew\.html/g) || []).length, 1, 'one pay link only, no duplicates');
-  assert.match(html, /100 USD<\/strong> per month/);
-  assert.match(html, /"price": "100", "priceCurrency": "USD"/);
+  assert.match(html, /109.99 USD<\/strong> per month/);
+  assert.match(html, /"price": "109.99", "priceCurrency": "USD"/);
 });

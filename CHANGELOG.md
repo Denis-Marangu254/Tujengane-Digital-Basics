@@ -1,3 +1,6 @@
+## Prices updated (nearest 10, then +9.99)
+- Course prices: 5 USD -> 19.99 (2600 KES) per module, 50 USD -> 59.99 (7800 KES) full package; DericBI Instructor 1,000 -> 1,009.99 USD for life, 100 -> 109.99 USD per month. Pay buttons, page text, structured data, WhatsApp text and tests all updated.
+
 ## Help in the footer, Help inside Focus, full-width Focus
 - Help now lives in the footer (beside the logo) so it never covers lesson items; top bar on phones.
 - In Focus mode Help sits between Previous and Next and its panel opens inside the focused slide.
