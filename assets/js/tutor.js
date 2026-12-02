@@ -339,7 +339,15 @@
     ['left', 'top', 'right', 'bottom'].forEach(function (k) { launcher.style[k] = ''; }); return true;
   }
   /* in focus mode only the slide area is on screen, so the Help button and its panel move in with it */
-  function focusMoved() { var t = focusTarget(); if (t && focusOn) t.appendChild(panel); else if (panel.parentNode !== document.body) document.body.appendChild(panel); mountInline(); }
+  function focusMoved() {
+    var t = focusTarget(), nav = document.getElementById('slide-navigator-modal');
+    if (t && focusOn) { t.appendChild(panel); if (nav && nav.parentNode !== t) { nav._tjhHome = nav._tjhHome || { p: nav.parentNode, n: nav.nextSibling }; t.appendChild(nav); } }
+    else {
+      if (panel.parentNode !== document.body) document.body.appendChild(panel);
+      if (nav && nav._tjhHome) { try { nav._tjhHome.p.insertBefore(nav, nav._tjhHome.n && nav._tjhHome.n.parentNode === nav._tjhHome.p ? nav._tjhHome.n : null); } catch (e) { document.body.appendChild(nav); } nav._tjhHome = null; }
+    }
+    mountInline();
+  }
   window.addEventListener('resize', function () { setTimeout(mountInline, 120); });
   function placeLauncher() {
     mountFocus(); if (mountInline()) return;

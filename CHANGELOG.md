@@ -1,3 +1,11 @@
+## Focus mode: lessons popup works; tighter spacing
+- In Data Basics and Computer Basics, the "all slides" popup (click the slide counter) now opens inside Focus mode instead of behind it, and returns to its place on exit. The current lesson in that popup is readable again.
+- Removed the extra gold underline added by the polish (it added blank space) and reduced the empty space between slide titles and content.
+
+## Design polish (refined)
+- Cleaner typography and spacing on lessons, gold accent under slide titles, softer cards for quizzes, labs and layers, consistent buttons with hover/press states, sidebar accent, home cards with lift on hover, clear focus rings, styled inputs.
+- Motion is transform/opacity only (no blur effects), and is switched off for reduced-motion users. Brand colours and layout unchanged.
+
 ## Focus mode + Help panel no longer overlap
 - When the Help panel is open in Focus mode, the slide now makes room for it (beside it on wide screens, above it on phones/tablets) instead of sitting underneath.
 
