@@ -22,7 +22,7 @@ for (const [page, css, js, min] of [
     assert.ok(h.includes(`src="${js}"`), 'script')
     const triggers = [...h.matchAll(/<button[^>]*\sdata-pay\s[^>]*>/g)]
     assert.ok(triggers.length >= min, `${triggers.length} triggers`)
-    for (const t of triggers) assert.match(t[0], /data-pay-amount="\d+"/, t[0].slice(0, 80))
+    for (const t of triggers) assert.match(t[0], /data-pay-amount="\d+(\.\d+)?"/, t[0].slice(0, 80))
   })
 }
 

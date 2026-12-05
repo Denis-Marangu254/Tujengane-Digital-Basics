@@ -148,6 +148,7 @@
   var more = el('div', 'tjh-list'); pane.more.appendChild(more);
   function linkBtn(label, ic, href, ext) { var a = el('a', 'tjh-link'); a.href = href; if (ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } var s = el('span'); s.appendChild(icon(ic)); s.appendChild(document.createTextNode('  ' + label)); a.appendChild(s); return a; }
   function actBtn(label, ic, fn) { var b = el('button', 'tjh-link'); b.type = 'button'; var s = el('span'); s.appendChild(icon(ic)); s.appendChild(document.createTextNode('  ' + label)); b.appendChild(s); b.addEventListener('click', fn); return b; }
+  if (homeHref() && !/^\/?(index\.html)?$/.test(location.pathname)) { more.appendChild(el('h3', '', 'Navigate')); more.appendChild(linkBtn('Home: all courses', 'fas fa-home', homeHref(), false)); }
   more.appendChild(el('h3', '', 'Practise'));
   if (!/^\/playground/.test(location.pathname)) more.appendChild(linkBtn('Practice Playground (Python, SQL, Cyber Lab)', 'fas fa-flask', '/playground/', true));
   if (document.getElementById('mobile-nav-dropdown')) {
@@ -325,6 +326,20 @@
   var dodgeT = 0;
   function sched() { clearTimeout(dodgeT); dodgeT = setTimeout(placeLauncher, 220); }
   /* Help lives bottom-left, docked at the foot of the lesson list on wide screens, and in the top bar on small ones. Never over content. */
+  /* phones hide the header links, so a Home button sits beside Help (course and tool pages only) */
+  var homeBtn = null;
+  function homeHref() {
+    var as = document.querySelectorAll('nav a'), i, t;
+    for (i = 0; i < as.length; i++) { t = (as[i].textContent || '').replace(/\s+/g, ' ').trim().toLowerCase(); if (t === 'home') return as[i].href; }
+    return '';
+  }
+  function syncHome(host) {
+    if (!host || !document.querySelector('nav .hamburger') || /^\/?(index\.html)?$/.test(location.pathname)) { if (homeBtn && homeBtn.parentNode) homeBtn.parentNode.removeChild(homeBtn); return; }
+    var h = homeHref(); if (!h) return;
+    if (!homeBtn) { homeBtn = el('a', 'tjh-home'); homeBtn.setAttribute('aria-label', 'Home: back to all courses'); homeBtn.appendChild(icon('fas fa-home')); homeBtn.appendChild(el('span', '', 'Home')); }
+    homeBtn.href = h;
+    if (launcher.parentNode === host && (homeBtn.parentNode !== host || homeBtn.nextSibling !== launcher)) host.insertBefore(homeBtn, launcher);
+  }
   function mountInline() {
     var host, want, before = null;
     if (focusOn) { var nx = document.getElementById('nextBtn'); host = nx && nx.parentNode; want = 'focus'; before = nx; }
@@ -333,13 +348,21 @@
       if (fl && fl.getBoundingClientRect().width > 0) { host = fl; want = 'foot'; } else { host = nl && nl.parentNode; want = 'nav'; before = host && host.firstChild; }
     }
     if (!host) return false;
-    if (launcher.getAttribute('data-inl') === want && launcher.parentNode === host) return true;
+    if (launcher.getAttribute('data-inl') === want && launcher.parentNode === host) { syncHome(want === 'nav' ? host : null); return true; }
     host.insertBefore(launcher, before);
     launcher.classList.remove('tjh-inline', 'tjh-foot', 'tjh-infocus'); launcher.classList.add({ nav: 'tjh-inline', foot: 'tjh-foot', focus: 'tjh-infocus' }[want]); launcher.setAttribute('data-inl', want);
-    ['left', 'top', 'right', 'bottom'].forEach(function (k) { launcher.style[k] = ''; }); return true;
+    ['left', 'top', 'right', 'bottom'].forEach(function (k) { launcher.style[k] = ''; }); syncHome(want === 'nav' ? host : null); return true;
   }
   /* in focus mode only the slide area is on screen, so the Help button and its panel move in with it */
-  function focusMoved() { var t = focusTarget(); if (t && focusOn) t.appendChild(panel); else if (panel.parentNode !== document.body) document.body.appendChild(panel); mountInline(); }
+  function focusMoved() {
+    var t = focusTarget(), nav = document.getElementById('slide-navigator-modal');
+    if (t && focusOn) { t.appendChild(panel); if (nav && nav.parentNode !== t) { nav._tjhHome = nav._tjhHome || { p: nav.parentNode, n: nav.nextSibling }; t.appendChild(nav); } }
+    else {
+      if (panel.parentNode !== document.body) document.body.appendChild(panel);
+      if (nav && nav._tjhHome) { try { nav._tjhHome.p.insertBefore(nav, nav._tjhHome.n && nav._tjhHome.n.parentNode === nav._tjhHome.p ? nav._tjhHome.n : null); } catch (e) { document.body.appendChild(nav); } nav._tjhHome = null; }
+    }
+    mountInline();
+  }
   window.addEventListener('resize', function () { setTimeout(mountInline, 120); });
   function placeLauncher() {
     mountFocus(); if (mountInline()) return;

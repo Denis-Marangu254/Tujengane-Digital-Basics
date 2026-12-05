@@ -143,7 +143,7 @@ html { -webkit-tap-highlight-color: transparent; }
 #slide-container, .sidebar, .module-slides { -webkit-overflow-scrolling: touch; }
 
 /* Focus mode: the slide uses the whole screen and scrolls inside; Previous / Next sit in a clean bar underneath */
-html body .tjh-focusing { position: fixed; inset: 0; z-index: 9990; width: 100%; max-width: none !important; height: 100vh; height: 100dvh; margin: 0 !important; padding: 10px; box-sizing: border-box; background: #eef5f1; display: flex !important; flex-direction: column; gap: 8px; overflow: hidden; }
+html body .tjh-focusing { position: fixed; inset: 0; z-index: 9990; width: 100%; max-width: none !important; height: 100vh; height: 100dvh; margin: 0 !important; padding: 10px !important; box-sizing: border-box; background: #eef5f1; display: flex !important; flex-direction: column; gap: 8px; overflow: hidden; }
 html body .tjh-focusing .slide-number-display { flex: 0 0 auto; margin: 0 !important; }
 html body .tjh-focusing .slide-container-wrapper { flex: 1 1 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important; display: flex !important; flex-direction: column !important; overflow: hidden !important; margin: 0 !important; width: 100% !important; }
 html body .tjh-focusing #slide-container { flex: 1 1 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important; width: 100% !important; overflow-y: auto !important; overflow-x: hidden; }
@@ -169,3 +169,110 @@ nav .font-bold.text-xl { white-space: nowrap; }
 html body .tjh-focusing .slide-container-wrapper { max-width: none !important; }
 html body .tjh-focusing #slide-container { max-width: none !important; }
 html body .tjh-focusing .slide-number-display { max-width: 100% !important; width: auto; }
+
+/* Focus mode + docked Help: the slide makes room for the panel instead of sitting under it */
+html body.tjh-docked-open .tjh-focusing { padding-right: calc(var(--tjh-w, 440px) + 10px) !important; }
+@media (max-width: 999px) { html body.tjh-docked-open .tjh-focusing { padding-right: 10px !important; padding-bottom: calc(var(--tjh-h, 58vh) + 10px) !important; } }
+
+/* ===== Polish (refined): typography, cards, buttons, motion. transform/opacity only, no blur effects ===== */
+html { scroll-behavior: auto; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: rgba(250, 204, 21, .45); color: #12382a; }
+:focus-visible { outline: 2px solid #facc15; outline-offset: 2px; border-radius: 6px; }
+button, a, summary, .sidebar-item, .quiz-option, .curriculum-card, .training-card { -webkit-tap-highlight-color: transparent; }
+
+/* Lesson typography */
+.slide-content h2 { letter-spacing: -.015em; line-height: 1.2; text-wrap: balance; }
+.slide-content p, .slide-content li { line-height: 1.7; }
+.slide-content .highlight-list li { border-radius: 12px; transition: transform .18s ease, box-shadow .18s ease; will-change: auto; }
+.slide-content .highlight-list li:hover { transform: translateX(3px); }
+.slide-content strong { color: #174d37; }
+.slide-content code:not(pre code) { background: #eef6f1; color: #174d37; border-radius: 6px; padding: .08em .4em; font-size: .92em; }
+.slide-content pre { border-radius: 12px; }
+
+/* Slide entrance: opacity/transform only */
+@keyframes tjFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+#slide-container > * { animation: tjFadeUp .28s ease both; }
+
+/* Cards: layers, quizzes, labs */
+.layers details { border-radius: 12px; overflow: hidden; }
+.layers summary { cursor: pointer; transition: background-color .18s ease; }
+.layers summary:hover { background-color: rgba(73, 160, 120, .08); }
+.tj-quiz, .tj-lab { border-radius: 14px; box-shadow: 0 2px 10px rgba(23, 77, 55, .08); }
+.tj-quiz button, .tj-lab button, .quiz-option { transition: transform .15s ease, background-color .18s ease, border-color .18s ease; }
+.quiz-option:hover { transform: translateY(-1px); }
+.tj-quiz button:active, .tj-lab button:active, .nav-btn:active { transform: scale(.97); }
+
+/* Buttons */
+.nav-btn { border-radius: 12px; font-weight: 700; letter-spacing: .01em; box-shadow: 0 2px 8px rgba(23, 77, 55, .18); transition: transform .15s ease, background-color .18s ease, box-shadow .18s ease; }
+.nav-btn:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(23, 77, 55, .24); }
+.nav-btn:disabled { box-shadow: none; }
+
+/* Sidebar */
+.sidebar-item { border-radius: 10px; transition: background-color .18s ease, transform .18s ease; }
+.sidebar-item:hover { transform: translateX(2px); }
+.sidebar-item.active { box-shadow: inset 3px 0 0 #facc15; }
+.sidebar { scrollbar-width: thin; scrollbar-color: rgba(250, 204, 21, .45) transparent; }
+
+/* Home: cards + hero */
+body.home-page .curriculum-card, body.home-page .training-card, body.home-page .sidebar-item { transition: transform .2s ease, box-shadow .2s ease; }
+body.home-page .curriculum-card { border-radius: 16px; box-shadow: 0 2px 10px rgba(23, 77, 55, .10); border: 1px solid rgba(73, 160, 120, .14); }
+body.home-page .curriculum-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(23, 77, 55, .16); }
+body.home-page .curriculum-title { letter-spacing: -.01em; }
+body.home-page .curriculum-desc { line-height: 1.55; }
+body.home-page a.curriculum-link, body.home-page .share-link { border-radius: 10px; font-weight: 700; transition: transform .15s ease, background-color .18s ease; }
+body.home-page a.curriculum-link:hover { transform: translateY(-1px); }
+body.home-page .free-badge, body.home-page .premium-badge { letter-spacing: .04em; font-weight: 800; }
+
+/* Header / footer links */
+nav .nav-links a.nav-link { transition: background-color .18s ease, color .18s ease; }
+footer a { transition: opacity .18s ease, transform .18s ease; }
+footer a:hover { opacity: .85; transform: translateY(-1px); }
+
+/* Help panel */
+.tjh-launcher { transition: transform .18s ease, box-shadow .18s ease; }
+.tjh-launcher:hover { transform: translateY(-2px); }
+.tjh-panel { border-radius: 16px; }
+
+/* Gate / forms */
+input[type="password"], input[type="text"], input[type="email"], textarea { border-radius: 10px; transition: border-color .18s ease, box-shadow .18s ease; }
+input[type="password"]:focus, input[type="text"]:focus, input[type="email"]:focus, textarea:focus { outline: none; border-color: #49a078; box-shadow: 0 0 0 3px rgba(73, 160, 120, .22); }
+
+@media (max-width: 640px) {
+  .slide-content h2 { font-size: 1.35rem; }
+  .slide-content .highlight-list li:hover { transform: none; }
+  body.home-page .curriculum-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #slide-container > * { animation: none; }
+  .nav-btn, .quiz-option, .curriculum-card, .sidebar-item, .highlight-list li, .tjh-launcher { transition: none !important; transform: none !important; }
+}
+
+/* Slide navigator: current lesson stays readable */
+.slide-item.current .slide-item-title { color: #12382a !important; font-weight: 700; }
+.slide-item.current .slide-item-number { color: #256d4f !important; }
+
+/* Tighter vertical rhythm: less dead space between title and content */
+html body .slide-content { gap: .8rem !important; }
+html body .slide-content h2 { margin-bottom: .4rem !important; }
+html body .slide-content .highlight-list { margin: .2rem 0 .4rem !important; }
+
+/* Phone header: Home + Help + menu in one tidy row under the title */
+.tjh-home { display: none; }
+@media (max-width: 768px) {
+  nav .container { flex-wrap: wrap; row-gap: 8px; }
+  nav { padding-top: 10px !important; padding-bottom: 10px !important; }
+  nav .container > div:last-of-type { width: 100%; justify-content: center !important; gap: 10px !important; flex-wrap: nowrap; }
+  .tjh-home { order: -2; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.55); color: #fff; font-weight: 700; font-size: .85rem; text-decoration: none; flex: 0 0 auto; }
+  .tjh-home:hover, .tjh-home:active { background: #facc15; color: #1f2937; }
+  .tjh-launcher.tjh-inline { width: auto; min-height: 40px; padding: 0 16px; gap: 8px; margin-right: 0; }
+  nav .hamburger { width: 40px !important; height: 40px !important; min-height: 0 !important; padding: 0 !important; border-radius: 999px !important; background: rgba(255,255,255,.16) !important; border: 1px solid rgba(255,255,255,.55) !important; color: #fff !important; display: inline-flex !important; align-items: center; justify-content: center; flex: 0 0 auto; }
+}
+@media (max-width: 768px) { .tjh-launcher.tjh-inline span { display: inline; } }
+
+/* Tablet header: links wrap instead of running off the screen */
+@media (min-width: 769px) and (max-width: 1099px) {
+  nav .container { flex-wrap: wrap; row-gap: 6px; }
+  nav .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 2px 12px !important; max-width: 100%; }
+  nav .nav-links a.nav-link { padding: 6px 8px !important; font-size: .85rem !important; }
+}

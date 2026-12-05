@@ -1,3 +1,24 @@
+## Tablet header overflow
+- Header links now wrap on tablet widths (769-1099px); the instructor page ran 29-54px off screen there.
+
+## Phone header and "no way home"
+- Phone header: Home, Help and menu now sit in one tidy row (same size, clearly labelled). Home is also in the Help panel under Navigate.
+- Added a Back to home bar to the temp-access page and the KNEC demo exam, which had no way out.
+
+## Focus mode: lessons popup works; tighter spacing
+- In Data Basics and Computer Basics, the "all slides" popup (click the slide counter) now opens inside Focus mode instead of behind it, and returns to its place on exit. The current lesson in that popup is readable again.
+- Removed the extra gold underline added by the polish (it added blank space) and reduced the empty space between slide titles and content.
+
+## Design polish (refined)
+- Cleaner typography and spacing on lessons, gold accent under slide titles, softer cards for quizzes, labs and layers, consistent buttons with hover/press states, sidebar accent, home cards with lift on hover, clear focus rings, styled inputs.
+- Motion is transform/opacity only (no blur effects), and is switched off for reduced-motion users. Brand colours and layout unchanged.
+
+## Focus mode + Help panel no longer overlap
+- When the Help panel is open in Focus mode, the slide now makes room for it (beside it on wide screens, above it on phones/tablets) instead of sitting underneath.
+
+## Prices updated (nearest 10, then +9.99)
+- Course prices: 5 USD -> 19.99 (2600 KES) per module, 50 USD -> 59.99 (7800 KES) full package; DericBI Instructor 1,000 -> 1,009.99 USD for life, 100 -> 109.99 USD per month. Pay buttons, page text, structured data, WhatsApp text and tests all updated.
+
 ## Help in the footer, Help inside Focus, full-width Focus
 - Help now lives in the footer (beside the logo) so it never covers lesson items; top bar on phones.
 - In Focus mode Help sits between Previous and Next and its panel opens inside the focused slide.
