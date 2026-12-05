@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ## Tablet header overflow
 - Header links now wrap on tablet widths (769-1099px); the instructor page ran 29-54px off screen there.
 
@@ -5,6 +6,8 @@
 - Phone header: Home, Help and menu now sit in one tidy row (same size, clearly labelled). Home is also in the Help panel under Navigate.
 - Added a Back to home bar to the temp-access page and the KNEC demo exam, which had no way out.
 
+=======
+>>>>>>> 738c59db89f58feaed1134e1ce1076dadfc237fc
 ## Focus mode: lessons popup works; tighter spacing
 - In Data Basics and Computer Basics, the "all slides" popup (click the slide counter) now opens inside Focus mode instead of behind it, and returns to its place on exit. The current lesson in that popup is readable again.
 - Removed the extra gold underline added by the polish (it added blank space) and reduced the empty space between slide titles and content.

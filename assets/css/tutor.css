@@ -256,6 +256,7 @@ input[type="password"]:focus, input[type="text"]:focus, input[type="email"]:focu
 html body .slide-content { gap: .8rem !important; }
 html body .slide-content h2 { margin-bottom: .4rem !important; }
 html body .slide-content .highlight-list { margin: .2rem 0 .4rem !important; }
+<<<<<<< HEAD
 
 /* Phone header: Home + Help + menu in one tidy row under the title */
 .tjh-home { display: none; }
@@ -276,3 +277,5 @@ html body .slide-content .highlight-list { margin: .2rem 0 .4rem !important; }
   nav .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 2px 12px !important; max-width: 100%; }
   nav .nav-links a.nav-link { padding: 6px 8px !important; font-size: .85rem !important; }
 }
+=======
+>>>>>>> 738c59db89f58feaed1134e1ce1076dadfc237fc
