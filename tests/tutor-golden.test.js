@@ -42,3 +42,12 @@ test('case mode labels scenarios as invented and never as real events', () => {
   const t = tutor.MODES.case;
   assert.ok(t && /invented, not a real company/.test(t) && /Never present the scenario as a real/.test(t));
 });
+
+test('tutor prompt includes what is on the learner screen (code and error) and tells the model to use it', () => {
+  const screen = 'Learner typed in "Python code editor":\nname = "Deric\n\nOn screen (program output or error):\nSyntaxError: unterminated string literal';
+  const sys = tutor.buildSystem('analyst', [], -1, -1, 'Practice Playground', '', screen);
+  assert.ok(sys.includes('unterminated string literal') && sys.includes('name = "Deric'));
+  assert.ok(sys.includes('Do not ask them to repeat'));
+  assert.ok(!tutor.buildSystem('analyst', [], -1, -1, 'p', '').includes("SCREEN RIGHT NOW"));
+  assert.ok(tutor.buildSystem('analyst', [], -1, -1, 'p', '', 'x'.repeat(20000)).length < 20000);
+});

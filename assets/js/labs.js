@@ -40,15 +40,24 @@
       if (this.worker) { this.worker.terminate(); this.worker = null; }
       clearTimeout(this.timer); this.busy = false;
     },
+    spawn: function () {
+      var self = this;
+      if (!self.worker) {
+        self.worker = new Worker(new URL('py-worker.js', SRC).href, { type: 'module' });
+        self.worker.onerror = function () { var c = self.cb; self.stop(); if (c) c.done({ ok: false, error: 'This browser could not start the Python engine. Please use a recent Chrome, Edge, Firefox or Safari.' }); };
+      }
+    },
+    /* Start loading Python in the background as soon as the learner touches the editor, so Run feels instant. */
+    warm: function () {
+      if (this.worker || this.busy) return;
+      try { this.spawn(); this.worker.postMessage({ type: 'warm', indexURL: new URL('../vendor/pyodide/', SRC).href }); } catch (e) { this.worker = null; }
+    },
     run: function (code, stdin, cb) {
       var self = this;
       if (self.busy) return;
       self.busy = true; self.cb = cb;
       try {
-        if (!self.worker) {
-          self.worker = new Worker(new URL('py-worker.js', SRC).href, { type: 'module' });
-          self.worker.onerror = function () { var c = self.cb; self.stop(); if (c) c.done({ ok: false, error: 'This browser could not start the Python engine. Please use a recent Chrome, Edge, Firefox or Safari.' }); };
-        }
+        self.spawn();
       } catch (e) { self.busy = false; return cb.done({ ok: false, error: 'This browser could not start the Python engine. Please use a recent Chrome, Edge, Firefox or Safari.' }); }
       self.worker.onmessage = function (ev) {
         var m = ev.data;
@@ -101,6 +110,8 @@
         e.preventDefault(); code.setRangeText('\n' + ind, pos, code.selectionEnd, 'end');
       }
     });
+    code.addEventListener('focus', function () { Engine.warm(); });
+    code.addEventListener('pointerdown', function () { Engine.warm(); });
     if (save) code.addEventListener('input', function () { try { localStorage.setItem(save, code.value); } catch (e) {} });
     function write(text, isErr) {
       if (isErr) con.appendChild(h('span', { class: 'tj-err', text: text })); else con.appendChild(document.createTextNode(text));

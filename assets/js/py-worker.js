@@ -11,10 +11,14 @@ function post(m) { self.postMessage(m); }
 self.onmessage = function (e) {
   var m = e.data;
   if (m && m.type === 'run') run(m);
+  else if (m && m.type === 'warm') { ensure(m.indexURL).catch(function () {}); }
 };
 
-async function init(indexURL) {
-  pyodide = await loadPyodide({ indexURL: indexURL });
+var initP = null;
+function ensure(indexURL) {
+  if (pyodide) return Promise.resolve();
+  if (!initP) initP = loadPyodide({ indexURL: indexURL }).then(function (p) { pyodide = p; }, function (err) { initP = null; throw err; });
+  return initP;
 }
 
 function cleanError(msg) {
@@ -27,7 +31,7 @@ function cleanError(msg) {
 
 async function run(m) {
   try {
-    if (!pyodide) { post({ type: 'status', s: 'loading' }); await init(m.indexURL); }
+    if (!pyodide) { post({ type: 'status', s: 'loading' }); await ensure(m.indexURL); }
     post({ type: 'started' });
     var lines = (m.stdin || []).slice();
     var dec = new TextDecoder();

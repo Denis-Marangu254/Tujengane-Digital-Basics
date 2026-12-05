@@ -1,4 +1,8 @@
-<<<<<<< HEAD
+## Tutor sees the screen; Python is cached
+- The AI tutor now receives what the learner has typed and what is on screen (code, answers, program output and error messages) on every page, so "it does not work" is answered from the actual error. Server prompt tells it to use that and not to ask again. New test covers it.
+- Python and SQL engines are saved in the browser after the first download (new /sw.js service worker, cache-first for /assets/vendor/pyodide and /sqljs only; everything else untouched). Later visits start without the 12 MB download and work with a weak connection.
+- Python starts loading in the background as soon as the learner clicks into the editor, so Run is almost instant.
+
 ## Tablet header overflow
 - Header links now wrap on tablet widths (769-1099px); the instructor page ran 29-54px off screen there.
 
@@ -6,8 +10,6 @@
 - Phone header: Home, Help and menu now sit in one tidy row (same size, clearly labelled). Home is also in the Help panel under Navigate.
 - Added a Back to home bar to the temp-access page and the KNEC demo exam, which had no way out.
 
-=======
->>>>>>> 738c59db89f58feaed1134e1ce1076dadfc237fc
 ## Focus mode: lessons popup works; tighter spacing
 - In Data Basics and Computer Basics, the "all slides" popup (click the slide counter) now opens inside Focus mode instead of behind it, and returns to its place on exit. The current lesson in that popup is readable again.
 - Removed the extra gold underline added by the polish (it added blank space) and reduced the empty space between slide titles and content.

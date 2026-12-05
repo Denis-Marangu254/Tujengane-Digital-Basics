@@ -8,7 +8,32 @@
   var course = /analyst/i.test(location.pathname) ? 'analyst' : /literacy/i.test(location.pathname) ? 'literacy' : /webdev/i.test(location.pathname) ? 'webdev' : /dbfundamentals/i.test(location.pathname) ? 'database' : /excelskills/i.test(location.pathname) ? 'excelskills' : /proficiency/i.test(location.pathname) ? 'proficiency' : null; /* null = any other page of the site */
   var COURSE_LABEL = { analyst: 'Analyst Pro', literacy: 'Computer Literacy', webdev: 'Web Development', database: 'Database Fundamentals', excelskills: 'Excel Skills Assessment', proficiency: 'Computer Proficiency' };
   var STORE = 'tjl:' + (course || 'site');
-  function pageText() { var m = document.querySelector('main') || document.body; var t = ((document.title || '') + '. ' + (m.innerText || '')).replace(/\s+/g, ' ').trim(); return t.slice(0, 1400); }
+  /* Saves the Python and SQL engines in the browser after the first download (see /sw.js). */
+  try { if ('serviceWorker' in navigator && /^https:|^http:\/\/localhost/.test(location.protocol + '//' + location.host)) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); } catch (e) {}
+  function pageText() { var m = document.querySelector('main') || document.body; var t = ((document.title || '') + '. ' + (m.innerText || '')).replace(/\s+/g, ' ').trim(); return t.slice(0, 2200); }
+  /* What the learner has typed or produced right now (their code, answers, results and error messages), so the tutor can answer "it does not work" from what is on screen. */
+  function seen(e) { if (!e || !e.getClientRects().length) return false; var c = getComputedStyle(e); return c.visibility !== 'hidden' && c.display !== 'none'; }
+  function screenWork() {
+    var out = [], total = 0, LIM = 3400;
+    function put(label, txt, lim) { txt = String(txt || '').replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').trim(); if (!txt) return; txt = txt.slice(0, lim || 1200); if (total + txt.length > LIM) txt = txt.slice(0, Math.max(0, LIM - total)); if (!txt) return; total += txt.length; out.push(label + ':\n' + txt); }
+    try {
+      document.querySelectorAll('textarea, select, input[type="text"], input[type="search"], input[type="number"]').forEach(function (f) {
+        if (f === ta || f.closest('.tjh-form') || !seen(f)) return;
+        var inPanel = !!f.closest('.tjh-panel');
+        if (inPanel && f.tagName === 'SELECT') return;
+        var lab = f.getAttribute('aria-label') || (f.labels && f.labels[0] && f.labels[0].innerText.trim()) || f.getAttribute('placeholder') || 'selection';
+        if (inPanel) lab = 'Help panel practice box: ' + lab;
+        var v = f.tagName === 'SELECT' ? (f.options[f.selectedIndex] ? f.options[f.selectedIndex].text : '') : f.value;
+        put('Learner typed in "' + lab + '"', v);
+      });
+      document.querySelectorAll('.tj-console, .tj-friendly, .tj-out, .tj-term, .tj-total, .tj-status').forEach(function (o) {
+        if (!seen(o)) return; var lab = (o.className || '').toString().split(' ')[0].replace('tj-', '');
+        put('On screen (' + (lab === 'console' ? 'program output or error' : lab === 'friendly' ? 'hint shown to learner' : lab) + ')', o.innerText || o.textContent, 900);
+      });
+      document.querySelectorAll('.tj-quiz input:checked').forEach(function (c) { var l = c.closest('label'); put('Quiz answer chosen', l ? l.innerText : c.value, 200); });
+    } catch (e) {}
+    return out.join('\n\n');
+  }
   var prevQ = '', prevA = '', busy = false;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function icon(c) { var i = el('i', c); i.setAttribute('aria-hidden', 'true'); return i; }
@@ -54,7 +79,7 @@
     busy = true; chips.hidden = true;  send.disabled = true; add('tjh-user', q, true);
     var wait = add('tjh-ai tjh-note', 'Thinking...', true), w = where();
     var body = { action: 'ask', question: q, module: w.module, slide: w.slide }; if (curMode) body.mode = curMode;
-    body.page = pageText();
+    body.page = pageText(); var sw = screenWork(); if (sw) body.screen = sw;
     if (prevQ && prevA) { body.prevQ = prevQ; body.prevA = prevA; }
     var tries = course ? [course] : ['literacy', 'analyst', 'webdev', 'database', 'excelskills', 'proficiency'];
     function tryOne(i) {
